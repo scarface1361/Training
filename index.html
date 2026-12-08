@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Learning Hub | Training</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1220;--panel:#151e30;--line:#2b3950;--text:#edf3ff;--muted:#a9b8ce;--accent:#89c8ff;--chip:#21334b;--shadow:0 8px 24px #0002}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:54px 28px 40px}header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:750}h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.055em;line-height:1.08;margin:14px 0 10px}header p{color:var(--muted);max-width:640px;margin:0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{background:var(--chip);color:var(--accent);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:650}.search{margin-top:24px;max-width:480px}.search label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}input{width:100%;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px}input::placeholder{color:var(--muted)}section{margin:34px 0}h2{font-size:19px;letter-spacing:-.015em;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.resource{display:flex;flex-direction:column;min-height:172px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}.resource:hover{border-color:var(--accent);transform:translateY(-2px)}.resource:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.resource-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.symbol{display:grid;place-items:center;font-size:22px;width:40px;height:40px;border-radius:10px;background:var(--chip);color:var(--accent)}.type{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.resource h3{font-size:18px;line-height:1.25;margin:13px 0 5px;letter-spacing:-.015em}.resource p{font-size:14px;color:var(--muted);margin:0 0 15px}.open{font-size:13px;color:var(--accent);font-weight:650;margin-top:auto}footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px}[hidden]{display:none!important}.empty{color:var(--muted);padding:20px 0}@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f5f7fb;--panel:#fff;--line:#dce4ef;--text:#152238;--muted:#52647a;--accent:#175fa4;--chip:#e8f0fa;--shadow:0 5px 20px #233e5b09}}@media(max-width:560px){main{padding:30px 18px}.resource{min-height:155px}}@media(prefers-reduced-motion:reduce){.resource{transition:none}.resource:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Training / Resource Library</div>
+<h1>Learning Hub</h1>
+<p>Your central workspace for AI engineering, machine learning, developer references and personal development. Open any resource directly in your browser.</p>
+<div class="stats"><span class="pill">9 resources</span><span class="pill">8 HTML pages</span><span class="pill">1 PDF reference</span></div>
+<div class="search" id="searchbox" hidden><label for="search">Find a resource</label><input id="search" type="search" placeholder="Search ADK, MCP, statistics…" autocomplete="off"></div>
+</header>
+<section aria-labelledby="ai"><h2 id="ai">AI &amp; Agentic Engineering</h2><div class="grid">
+<a class="resource" href="./agentic-coding-mcp-academy.html"><div class="resource-top"><span class="symbol" aria-hidden="true">&lt;/&gt;</span><span class="type">HTML</span></div><h3>Agentic Coding &amp; MCP Academy</h3><p>Agentic development, coding workflows and the Model Context Protocol.</p><span class="open">Open academy →</span></a>
+<a class="resource" href="./langstack-academy.html"><div class="resource-top"><span class="symbol" aria-hidden="true">⛓</span><span class="type">HTML</span></div><h3>LangStack Academy</h3><p>Explore LangChain, LangGraph and the LangChain ecosystem.</p><span class="open">Open academy →</span></a>
+<a class="resource" href="./adk2-academy.html"><div class="resource-top"><span class="symbol" aria-hidden="true">◎</span><span class="type">HTML</span></div><h3>ADK 2 Academy</h3><p>Learn agent development using Google ADK.</p><span class="open">Open academy →</span></a>
+<a class="resource" href="./google-adk-2-guide.html"><div class="resource-top"><span class="symbol" aria-hidden="true">▤</span><span class="type">HTML</span></div><h3>Google ADK 2 Guide</h3><p>A companion reference for the Agent Development Kit.</p><span class="open">Open guide →</span></a>
+<a class="resource" href="./open-weight-models-academy.html"><div class="resource-top"><span class="symbol" aria-hidden="true">◇</span><span class="type">HTML</span></div><h3>Open-Weight Models Academy</h3><p>Explore open-weight AI models and their practical use.</p><span class="open">Open academy →</span></a>
+</div></section>
+<section aria-labelledby="ml"><h2 id="ml">Machine Learning &amp; Statistics</h2><div class="grid">
+<a class="resource" href="./statlearn-academy.html"><div class="resource-top"><span class="symbol" aria-hidden="true">∑</span><span class="type">HTML</span></div><h3>Statistical Learning Academy</h3><p>Study statistical learning and machine learning concepts.</p><span class="open">Open academy →</span></a>
+</div></section>
+<section aria-labelledby="dev"><h2 id="dev">Developer Tools</h2><div class="grid">
+<a class="resource" href="./uv_conda_cheatsheet.pdf"><div class="resource-top"><span class="symbol" aria-hidden="true">&gt;_</span><span class="type">PDF</span></div><h3>UV &amp; Conda Cheat Sheet</h3><p>Quick reference for Python environments and package management.</p><span class="open">View PDF →</span></a>
+</div></section>
+<section aria-labelledby="personal"><h2 id="personal">Personal Learning &amp; Fitness</h2><div class="grid">
+<a class="resource" href="./cruise_learning_library.html"><div class="resource-top"><span class="symbol" aria-hidden="true">▥</span><span class="type">HTML</span></div><h3>Cruise Learning Library</h3><p>A curated personal learning library.</p><span class="open">Open library →</span></a>
+<a class="resource" href="./Home%20Gym%20Plan.html"><div class="resource-top"><span class="symbol" aria-hidden="true">↗</span><span class="type">HTML</span></div><h3>Home Gym Plan</h3><p>Personal workout planning and fitness tracking.</p><span class="open">Open plan →</span></a>
+</div></section>
+<p class="empty" id="empty" hidden role="status">No matching resources. Try a different search.</p>
+<footer>Learning Hub · Training resource index · No external libraries or tracking scripts.</footer>
+</main>
+<script>
+'use strict';
+const field=document.getElementById('search');
+const sections=[...document.querySelectorAll('main > section')];
+document.getElementById('searchbox').hidden=false;
+field.addEventListener('input',()=>{
+ const terms=field.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ let total=0;
+ for(const section of sections){
+  let count=0;
+  for(const card of section.querySelectorAll('.resource')){
+   const text=(section.querySelector('h2').textContent+' '+card.textContent).toLowerCase();
+   card.hidden=!terms.every(term=>text.includes(term));
+   if(!card.hidden)count++;
+  }
+  section.hidden=count===0;total+=count;
+ }
+ document.getElementById('empty').hidden=total!==0;
+});
+</script>
+</body>
+</html>
