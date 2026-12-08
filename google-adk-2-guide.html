@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google ADK 2 — Complete Interactive Learning Guide</title>
+<style>
+:root{
+  --bg:#f7f8fa;--panel:#ffffff;--text:#1c2330;--muted:#5b6474;--border:#e3e6eb;
+  --accent:#1a73e8;--accent-soft:#e8f0fe;--ok:#188038;--ok-soft:#e6f4ea;--warn:#b06000;--warn-soft:#fef7e0;
+  --bad:#c5221f;--bad-soft:#fce8e6;--code-bg:#0f172a;--code-text:#e2e8f0;--purple:#7c3aed;--purple-soft:#f3e8ff;
+  --kw:#c792ea;--str:#c3e88d;--com:#64748b;--num:#f78c6c;--dec:#ffcb6b;--fn:#82aaff;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--panel:#161b22;--text:#e6edf3;--muted:#9aa4b2;--border:#30363d;
+  --accent:#58a6ff;--accent-soft:#132339;--ok:#3fb950;--ok-soft:#12261a;--warn:#d29922;--warn-soft:#2a2111;
+  --bad:#f85149;--bad-soft:#2d1214;--code-bg:#010409;--purple:#bc8cff;--purple-soft:#221a33;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header.top h1{font-size:17px;margin:0;white-space:nowrap}
+header.top .ver{font-size:12px;color:var(--muted)}
+header.top input{flex:1;max-width:380px;padding:7px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px}
+header.top button{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.progress-wrap{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.progress-bar{width:120px;height:6px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-bar div{height:100%;background:var(--ok);width:0}
+.layout{display:flex;min-height:calc(100vh - 54px)}
+nav.side{width:250px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);padding:12px 8px;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto}
+nav.side .grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 10px 4px}
+nav.side button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:7px 10px;border-radius:7px;cursor:pointer;font-size:14px}
+nav.side button:hover{background:var(--accent-soft)}
+nav.side button.active{background:var(--accent);color:#fff}
+nav.side button .done{font-size:11px;color:var(--ok)}
+nav.side button.active .done{color:#fff}
+nav.side button.hidden{display:none}
+main{flex:1;min-width:0;padding:24px 34px 80px;max-width:1150px}
+section.tab{display:none}
+section.tab.active{display:block}
+h2{font-size:26px;margin:0 0 6px}
+h3{font-size:19px;margin:30px 0 8px;padding-top:6px;border-top:1px solid var(--border)}
+h4{font-size:15.5px;margin:20px 0 6px}
+.lead{color:var(--muted);font-size:16px;margin-top:0}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 4px;border-bottom:1px solid var(--border)}
+.subtabs button{border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--muted);font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.subtabs button.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.subpanel{display:none}.subpanel.active{display:block}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px;background:var(--panel)}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+td code,p code,li code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:13px}
+.codebox{position:relative;margin:10px 0 16px}
+.codebox .label{position:absolute;top:0;left:0;font-size:11px;color:#94a3b8;padding:4px 10px;font-family:ui-monospace,Menlo,monospace}
+.codebox button.copy{position:absolute;top:6px;right:6px;font-size:12px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;border-radius:6px;padding:3px 9px;cursor:pointer}
+pre{background:var(--code-bg);color:var(--code-text);padding:26px 16px 14px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.55;margin:0}
+pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:none;padding:0}
+.tk-kw{color:var(--kw)}.tk-str{color:var(--str)}.tk-com{color:var(--com);font-style:italic}.tk-num{color:var(--num)}.tk-dec{color:var(--dec)}.tk-fn{color:var(--fn)}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.callout.tip{border-color:var(--purple);background:var(--purple-soft)}
+.callout b:first-child{display:block;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+.card h4{margin-top:0}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin-right:4px;font-weight:600}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.new{background:var(--purple-soft);color:var(--purple)}
+details{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0}
+.tool h4{margin-top:0}
+.tool label{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.tool input[type=range]{width:100%}
+.tool select,.tool textarea,.tool input[type=text],.tool input[type=number]{width:100%;padding:7px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:14px;font-family:inherit}
+.tool .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:14px;margin:6px 6px 0 0}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.out{background:var(--bg);border:1px dashed var(--border);border-radius:8px;padding:10px;margin-top:10px;font-size:14px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;overflow-x:auto}
+.diagram svg{display:block;margin:0 auto;max-width:100%}
+.diagram svg text{fill:var(--text);font-size:12px;font-family:inherit}
+.diagram svg .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.diagram svg .box2{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5}
+.diagram svg .box3{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+.diagram svg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+.mark-done{margin-top:34px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel);display:flex;align-items:center;gap:10px}
+.quiz-q{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0}
+.quiz-q .opt{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:8px 12px;border-radius:7px;margin:6px 0;cursor:pointer;font-size:14px}
+.quiz-q .opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.quiz-q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.quiz-q .exp{display:none;font-size:14px;margin-top:6px;color:var(--muted)}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.cs-grid .card pre{font-size:12px;padding:12px}
+mark{background:#fde68a;color:#000;padding:0 2px;border-radius:2px}
+.kbd{font-family:ui-monospace,monospace;font-size:12px;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--panel)}
+@media (max-width:860px){nav.side{display:none}main{padding:16px}header.top .ver,.progress-wrap{display:none}#menuBtn{display:inline-block!important}nav.side.open{display:block;position:fixed;left:0;top:54px;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.25)}}
+@media print{nav.side,header.top{display:none}section.tab{display:block!important;page-break-after:always}.subpanel{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" style="display:none" aria-label="Menu">☰</button>
+  <h1>🧭 Google ADK 2 — Complete Guide</h1>
+  <span class="ver">Python · ADK 2.x (GA May 19 2026) · guide written Nov 2026</span>
+  <input id="search" type="search" placeholder="Search all topics… (press /)">
+  <div class="progress-wrap"><span id="progTxt">0 / 0 done</span><div class="progress-bar"><div id="progBar"></div></div></div>
+  <button id="themeBtn" title="Toggle dark mode">🌓</button>
+</header>
+<div class="layout">
+<nav class="side" id="sideNav"></nav>
+<main id="main">
+<!-- ===================== OVERVIEW ===================== -->
+<section class="tab" id="overview" data-title="1. Overview & Mental Model" data-group="Start here">
+<h2>Google ADK 2 — Overview & Mental Model</h2>
+<p class="lead">ADK (Agent Development Kit) is Google's open-source, code-first framework for building, evaluating and deploying AI agents and multi-agent systems. It's tuned for Gemini but works with other models too (via LiteLLM). ADK 2.0 adds a <b>graph-based Workflow Runtime</b>. Agents, tools and plain functions all become <b>nodes</b> in an execution graph.</p>
+
+<div class="grid">
+  <div class="card"><h4>🧠 Agent</h4>An LLM with an instruction, tools and (optionally) sub-agents. It decides <i>what</i> to do. Good for open-ended reasoning.</div>
+  <div class="card"><h4>🕸️ Workflow (graph)</h4>Nodes and edges you declare. <i>You</i> decide the path; the LLM only works inside its nodes. Good for deterministic, auditable processes.</div>
+  <div class="card"><h4>⚙️ Dynamic workflow</h4>Plain Python (<code>@node</code> + <code>ctx.run_node</code>) with loops, recursion and <code>asyncio.gather</code>. It checkpoints automatically.</div>
+  <div class="card"><h4>🤝 Collaboration</h4>A coordinator agent delegates to sub-agents running in <code>chat</code>, <code>task</code> or <code>single_turn</code> mode.</div>
+</div>
+
+<h3>What changed in 2.0 (vs 1.x)</h3>
+<table>
+<tr><th>Area</th><th>ADK 1.x</th><th>ADK 2.x</th></tr>
+<tr><td>Execution model</td><td>Hierarchical agent executor</td><td>Graph-based Workflow Runtime: agents, tools and functions are all nodes</td></tr>
+<tr><td>Orchestration</td><td><code>SequentialAgent</code>, <code>ParallelAgent</code>, <code>LoopAgent</code></td><td><code>Workflow(edges=[...])</code>, dynamic <code>@node</code> workflows, coordinator + modes. The old classes still work (they're deprecated in TS) but graphs are the recommended replacement</td></tr>
+<tr><td>Delegation</td><td><code>transfer_to_agent</code> / <code>AgentTool</code></td><td>Task API: <code>mode="chat" | "task" | "single_turn"</code>, auto-generated delegation tools, <code>finish_task</code></td></tr>
+<tr><td>Human-in-the-loop</td><td>Long-running tools, tool confirmation</td><td>First-class <code>RequestInput</code> node with durable pause/resume, <b>plus</b> tool confirmation</td></tr>
+<tr><td>Reliability</td><td>Hand-rolled</td><td><code>RetryConfig</code>, per-node <code>timeout</code>, automatic checkpoints on resume</td></tr>
+<tr><td>Event schema</td><td>—</td><td>New fields <code>node_info</code> and <code>output</code>; route keys via <code>Event(route=...)</code></td></tr>
+<tr><td>Python</td><td>3.9+</td><td><b>3.11+</b> recommended (3.10 via a constraints file)</td></tr>
+</table>
+
+<div class="callout warn"><b>⚠ Breaking changes: read before upgrading a 1.x project</b>
+<ul style="margin:4px 0">
+<li><b>Sessions</b> written by 2.0 can be read by 1.28+ (extra fields are ignored) but are <b>incompatible with older 1.x</b>. Update any rigid DB schemas or JSON validators for <code>node_info</code> and <code>output</code>.</li>
+<li><code>BaseAgent</code> now subclasses <code>BaseNode</code>. If you override <code>_run_async_impl()</code> it's <b>bypassed</b>, so move that logic into before/after agent callbacks or write a node.</li>
+<li>Don't append events to <code>session.events</code> yourself. <b>Yield</b> them from nodes instead.</li>
+<li>Never catch <code>BaseException</code>. It traps <code>NodeInterruptedError</code>, which breaks HITL pauses. Broad <code>except Exception</code> also disables automatic retries.</li>
+<li>Minor 2.x releases have their own breaking items too (e.g. 2.13 switched telemetry to the OTel GenAI v2 schema). Pin versions and read the CHANGELOG.</li>
+</ul></div>
+
+<h3>Installation & project layout</h3>
+<div class="codebox" data-lang="bash"><pre><code># Python 3.11+ recommended
+python -m venv .venv && source .venv/bin/activate
+pip install google-adk                 # latest 2.x
+pip install "google-adk[extensions]"   # optional integrations
+pip install "google-adk~=1.0"          # if you must stay on 1.x
+
+adk create my_agent        # scaffold a project
+adk run my_agent           # interactive CLI
+adk web .                  # Dev UI (chat, Trace, Eval, Graph) at http://localhost:8000
+adk api_server .           # FastAPI server, no UI
+pip show google-adk        # always check your installed version</code></pre></div>
+
+<div class="codebox" data-lang="text"><pre><code>my_project/
+├── my_agent/
+│   ├── __init__.py        # from . import agent
+│   ├── agent.py           # must define  root_agent = ...
+│   └── .env               # credentials (never commit)
+└── tests/
+    ├── my_agent.test.json
+    └── test_config.json</code></pre></div>
+
+<div class="codebox" data-lang="bash"><pre><code># .env — option A: Google AI Studio key
+GOOGLE_GENAI_USE_VERTEXAI=FALSE
+GOOGLE_API_KEY=your-key
+
+# .env — option B: Vertex AI (enterprise; needed for RAG Engine, Memory Bank, Agent Engine)
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=my-project
+GOOGLE_CLOUD_LOCATION=us-central1
+# then: gcloud auth application-default login</code></pre></div>
+
+<h3>Hello world (two ways)</h3>
+<div class="codebox" data-lang="python"><pre><code># my_agent/agent.py  — a single LLM agent
+from google.adk import Agent
+
+def get_weather(city: str) -> dict:
+    """Return current weather for a city.
+
+    Args:
+        city: City name, e.g. "Paris".
+    """
+    return {"status": "success", "report": f"Sunny, 22°C in {city}"}
+
+root_agent = Agent(
+    name="weather_agent",
+    model="gemini-flash-latest",
+    description="Answers weather questions.",
+    instruction="You help with weather. Always call get_weather for a city.",
+    tools=[get_weather],
+)</code></pre></div>
+
+<div class="codebox" data-lang="python"><pre><code># my_agent/agent.py  — a 2-step graph workflow
+from google.adk import Agent, Workflow
+
+generate_fruit_agent = Agent(
+    name="generate_fruit_agent",
+    instruction="Return the name of a random fruit. Return only the name.",
+)
+generate_benefit_agent = Agent(
+    name="generate_benefit_agent",
+    instruction="Tell me a health benefit about the specified fruit.",
+)
+root_agent = Workflow(
+    name="root_agent",
+    edges=[("START", generate_fruit_agent, generate_benefit_agent)],
+)</code></pre></div>
+
+<h3>Runtime architecture</h3>
+<div class="diagram"><svg viewBox="0 0 760 230" width="760">
+<rect class="box" x="10" y="90" width="110" height="46" rx="8"/><text x="65" y="118" text-anchor="middle">User / App</text>
+<rect class="box2" x="160" y="90" width="120" height="46" rx="8"/><text x="220" y="112" text-anchor="middle">Runner</text><text x="220" y="127" text-anchor="middle" font-size="10">run_async()</text>
+<rect class="box" x="320" y="20" width="150" height="40" rx="8"/><text x="395" y="45" text-anchor="middle">Agent / Workflow</text>
+<rect class="box3" x="320" y="95" width="150" height="40" rx="8"/><text x="395" y="120" text-anchor="middle">Events stream</text>
+<rect class="box" x="320" y="170" width="150" height="40" rx="8"/><text x="395" y="195" text-anchor="middle">Tools / Nodes</text>
+<rect class="box2" x="520" y="10" width="220" height="34" rx="8"/><text x="630" y="32" text-anchor="middle">SessionService (state, events)</text>
+<rect class="box2" x="520" y="58" width="220" height="34" rx="8"/><text x="630" y="80" text-anchor="middle">MemoryService (long-term)</text>
+<rect class="box2" x="520" y="106" width="220" height="34" rx="8"/><text x="630" y="128" text-anchor="middle">ArtifactService (files)</text>
+<rect class="box2" x="520" y="154" width="220" height="34" rx="8"/><text x="630" y="176" text-anchor="middle">Plugins / Callbacks / Telemetry</text>
+<path class="ln" d="M120 113 H160"/><path class="ln" d="M280 113 H320"/><path class="ln" d="M280 105 L320 40"/><path class="ln" d="M280 121 L320 190"/>
+<path class="ln" d="M470 40 L520 27"/><path class="ln" d="M470 115 L520 75"/><path class="ln" d="M470 115 L520 123"/><path class="ln" d="M470 190 L520 171"/>
+</svg></div>
+
+<div class="codebox" data-lang="python"><pre><code># Running programmatically (scripts, notebooks, servers)
+import asyncio
+from google.adk.runners import Runner
+from google.adk.sessions import InMemorySessionService
+from google.genai import types
+from my_agent.agent import root_agent
+
+async def main():
+    session_service = InMemorySessionService()
+    runner = Runner(agent=root_agent, app_name="demo", session_service=session_service)
+    session = await session_service.create_session(app_name="demo", user_id="u1")
+    msg = types.Content(role="user", parts=[types.Part(text="Weather in Paris?")])
+    async for event in runner.run_async(user_id="u1", session_id=session.id, new_message=msg):
+        if event.is_final_response() and event.content:
+            print(event.content.parts[0].text)
+
+asyncio.run(main())</code></pre></div>
+
+<h3>Suggested learning path</h3>
+<ol>
+<li><b>Agents</b>: parameters, models, generation config (temperature and friends).</li>
+<li><b>Tools</b>: function tools, built-ins, MCP, AgentTool, confirmation.</li>
+<li><b>State, Sessions & Memory</b>: how data persists.</li>
+<li><b>Multi-agent collaboration</b>: modes and delegation.</li>
+<li><b>Workflows</b>: graph, dynamic, retries, human-in-the-loop.</li>
+<li><b>RAG & Embeddings</b>: grounding answers in your data.</li>
+<li><b>Callbacks & Plugins</b>: guardrails and cross-cutting logic.</li>
+<li><b>Tracing → Evaluation → Deployment</b>: making it production-grade.</li>
+<li>Check yourself with the <b>Cheat Sheet</b>, <b>Troubleshooting</b> and <b>Quiz</b>.</li>
+</ol>
+
+<div class="tool" id="decider">
+<h4>🧭 Interactive: which orchestration style should I use?</h4>
+<div class="row">
+<label>Is the sequence of steps known in advance?<select id="d1"><option value="yes">Yes, fixed steps</option><option value="partly">Partly; some branching</option><option value="no">No, the LLM should decide</option></select></label>
+<label>Need loops whose count depends on data?<select id="d2"><option value="no">No</option><option value="yes">Yes</option></select></label>
+<label>Need an audit trail / compliance?<select id="d3"><option value="no">No</option><option value="yes">Yes</option></select></label>
+<label>Will users chat back and forth?<select id="d4"><option value="no">No</option><option value="yes">Yes</option></select></label>
+</div>
+<button class="btn" onclick="decide()">Recommend</button>
+<div class="out" id="dOut">Pick your answers, then click Recommend.</div>
+</div>
+</section>
+<!-- ===================== AGENTS ===================== -->
+<section class="tab" id="agents" data-title="2. Agents & Parameters" data-group="Core building blocks">
+<h2>Agents: every setting explained</h2>
+<p class="lead"><code>Agent</code> (an alias of <code>LlmAgent</code>, imported with <code>from google.adk import Agent</code>) is the LLM-powered unit. In 2.x every agent is also a workflow <b>node</b>, so it inherits node fields such as <code>retry_config</code>, <code>timeout</code>, <code>input_schema</code> and <code>output_schema</code>.</p>
+
+<div class="subtabs" data-group="ag"><button class="active" data-sub="ag-params">Parameter reference</button><button data-sub="ag-gen">Generation config</button><button data-sub="ag-models">Models</button><button data-sub="ag-instr">Instructions</button><button data-sub="ag-play">🎛 Playground</button></div>
+
+<div class="subpanel active" id="ag-params">
+<table>
+<tr><th style="width:170px">Parameter</th><th>What it does</th><th>Choices / default</th><th>Use it when…</th></tr>
+<tr><td><code>name</code></td><td>Unique identifier. For sub-agents it becomes the <b>delegation tool name</b>.</td><td>Python identifier, required. Avoid <code>user</code>.</td><td>Always. Make it descriptive (<code>flight_booker</code>, not <code>agent2</code>).</td></tr>
+<tr><td><code>model</code></td><td>Which LLM runs this agent.</td><td><code>"gemini-flash-latest"</code>, <code>"gemini-2.5-flash"</code>, <code>"gemini-2.5-pro"</code>, newer Gemini versions, or <code>LiteLlm(model="openai/…")</code>. Inherits from the parent if omitted.</td><td>Flash for speed and cost; Pro for hard reasoning. Mix them: Pro coordinator, Flash workers.</td></tr>
+<tr><td><code>description</code></td><td>One-line capability summary. The parent LLM reads it to decide delegation.</td><td>string</td><td><b>Critical</b> for sub-agents. Write it like a tool docstring.</td></tr>
+<tr><td><code>instruction</code></td><td>System prompt. Supports <code>{state_key}</code> templating and <code>{artifact.name}</code>; <code>{key?}</code> makes a key optional.</td><td>string, or a callable <code>(ReadonlyContext) -&gt; str</code></td><td>Always. Use a callable for dynamic prompts.</td></tr>
+<tr><td><code>tools</code></td><td>Functions, <code>BaseTool</code>s, toolsets (MCP/OpenAPI), <code>AgentTool</code>.</td><td>list</td><td>The agent needs to act or look things up.</td></tr>
+<tr><td><code>sub_agents</code></td><td>Child agents. In 2.x ADK auto-injects one delegation tool per child.</td><td>list[Agent]</td><td>A coordinator pattern with specialist agents.</td></tr>
+<tr><td><code>mode</code> <span class="pill new">2.0</span></td><td>How a <b>sub-agent</b> interacts and returns.</td><td><code>"chat"</code> (default) | <code>"task"</code> | <code>"single_turn"</code>. Never set it on the root agent.</td><td>See the Multi-Agent tab. Graph nodes default to <code>single_turn</code>.</td></tr>
+<tr><td><code>input_schema</code></td><td>Pydantic model that validates structured input from the previous node or caller.</td><td>BaseModel class</td><td>Typed hand-offs between nodes and agents.</td></tr>
+<tr><td><code>output_schema</code></td><td>Forces a JSON reply matching a Pydantic model.</td><td>BaseModel class</td><td>Extraction, classification, structured hand-offs. Historically this limited tool use on some models, so test tools + schema together.</td></tr>
+<tr><td><code>output_key</code></td><td>Saves the final text or JSON into <code>state[output_key]</code>.</td><td>string</td><td>Later agents read it via <code>{output_key}</code> in their instruction.</td></tr>
+<tr><td><code>generate_content_config</code></td><td>Sampling and safety (see the next sub-tab).</td><td><code>types.GenerateContentConfig(...)</code></td><td>Tuning determinism, length and safety.</td></tr>
+<tr><td><code>include_contents</code></td><td>Whether conversation history is sent.</td><td><code>"default"</code> | <code>"none"</code></td><td><code>"none"</code> for stateless workers that only need the current input and state, which saves tokens.</td></tr>
+<tr><td><code>planner</code></td><td>Reasoning strategy.</td><td><code>BuiltInPlanner(thinking_config=ThinkingConfig(...))</code>, <code>PlanReActPlanner()</code></td><td>Multi-step reasoning. Thinking budgets trade cost for quality.</td></tr>
+<tr><td><code>code_executor</code></td><td>Lets the model write and run code.</td><td><code>BuiltInCodeExecutor()</code> (Gemini sandbox), <code>UnsafeLocalCodeExecutor()</code> (dev only), container/Vertex executors</td><td>Math, data analysis, charts.</td></tr>
+<tr><td><code>before_/after_agent_callback</code>, <code>before_/after_model_callback</code>, <code>before_/after_tool_callback</code></td><td>Hooks around each stage.</td><td>function or list of functions</td><td>Guardrails, caching, logging, PII redaction.</td></tr>
+<tr><td><code>disallow_transfer_to_parent</code> / <code>_to_peers</code></td><td>Restrict <code>chat</code>-mode transfers.</td><td>bool, default False</td><td>Keep a specialist from bouncing control around.</td></tr>
+<tr><td><code>retry_config</code> <span class="pill new">2.0</span></td><td>Retry policy when the node raises.</td><td><code>RetryConfig(max_attempts=…, initial_delay=…, max_delay=…, backoff_factor=…, jitter=…, exceptions=…)</code></td><td>Flaky models or APIs (429/503).</td></tr>
+<tr><td><code>timeout</code> <span class="pill new">2.0</span></td><td>Seconds per attempt; raises <code>NodeTimeoutError</code>.</td><td>float | None</td><td>SLA-bound steps. Note it <b>can't interrupt blocking sync code</b>; use async I/O.</td></tr>
+</table>
+<div class="callout tip"><b>💡 Verify against your version</b>ADK releases roughly every two weeks. Run <code>print(Agent.model_fields.keys())</code> to list the exact fields in your install.</div>
+
+<div class="codebox" data-lang="python"><pre><code># A "fully loaded" agent showing most knobs
+from google.adk import Agent
+from google.adk.planners import BuiltInPlanner
+from google.adk.workflow import RetryConfig
+from google.genai import types
+from pydantic import BaseModel, Field
+
+class TicketTriage(BaseModel):
+    category: str = Field(description="billing | technical | account | other")
+    priority: int = Field(ge=1, le=4, description="1 = critical")
+    summary: str
+
+triage_agent = Agent(
+    name="ticket_triage",
+    model="gemini-2.5-flash",
+    description="Classifies a support ticket into category and priority.",
+    instruction=(
+        "You are a support triage specialist.\n"
+        "Customer tier: {customer_tier?}\n"          # optional state key
+        "Classify the ticket. Be conservative with priority 1."
+    ),
+    output_schema=TicketTriage,          # strict JSON out
+    output_key="triage",                 # saved to state["triage"]
+    include_contents="none",             # stateless worker → cheaper
+    generate_content_config=types.GenerateContentConfig(
+        temperature=0.0, max_output_tokens=512,
+    ),
+    planner=BuiltInPlanner(
+        thinking_config=types.ThinkingConfig(thinking_budget=512, include_thoughts=False)
+    ),
+    retry_config=RetryConfig(max_attempts=3, initial_delay=1.0),
+    timeout=30.0,
+)</code></pre></div>
+</div>
+
+<div class="subpanel" id="ag-gen">
+<h4><code>types.GenerateContentConfig</code>: sampling and output settings</h4>
+<table>
+<tr><th>Param</th><th>Range</th><th>Effect</th><th>Typical values</th></tr>
+<tr><td><code>temperature</code></td><td>0.0 – 2.0</td><td>Randomness. Low = deterministic, high = creative.</td><td>0–0.2 routing/extraction/tools · 0.3–0.7 Q&amp;A/RAG · 0.8–1.2 brainstorming</td></tr>
+<tr><td><code>top_p</code></td><td>0 – 1</td><td>Nucleus sampling: only tokens inside cumulative probability p.</td><td>0.95 default-ish. Lower (0.8) for focus. Tune temperature <i>or</i> top_p, not both.</td></tr>
+<tr><td><code>top_k</code></td><td>1 – 40+</td><td>Sample only from the k most likely tokens.</td><td>Rarely needed. 1 ≈ greedy.</td></tr>
+<tr><td><code>max_output_tokens</code></td><td>int</td><td>Hard cap on reply length (thinking tokens may count, depending on the model).</td><td>256 classification · 1–2k answers · 8k+ long docs</td></tr>
+<tr><td><code>stop_sequences</code></td><td>list[str]</td><td>Stop when one of these strings appears.</td><td>Custom delimiters</td></tr>
+<tr><td><code>candidate_count</code></td><td>int</td><td>Number of alternatives. ADK uses the first, so keep it at 1.</td><td>1</td></tr>
+<tr><td><code>presence_penalty</code> / <code>frequency_penalty</code></td><td>-2 – 2</td><td>Discourage repeating topics or tokens.</td><td>0–0.5 for long-form writing</td></tr>
+<tr><td><code>seed</code></td><td>int</td><td>Best-effort reproducibility.</td><td>Use it in evaluations</td></tr>
+<tr><td><code>safety_settings</code></td><td>list[SafetySetting]</td><td>Per-category block thresholds.</td><td><code>BLOCK_MEDIUM_AND_ABOVE</code> (default-like), <code>BLOCK_ONLY_HIGH</code>, <code>BLOCK_LOW_AND_ABOVE</code>, <code>BLOCK_NONE</code></td></tr>
+<tr><td><code>response_mime_type</code> / <code>response_schema</code></td><td>—</td><td>JSON mode. In ADK, prefer <code>output_schema</code> on the agent.</td><td>—</td></tr>
+<tr><td><code>thinking_config</code></td><td>budget int</td><td>Reasoning-token budget (2.5+ models). 0 disables it on Flash; -1 = dynamic.</td><td>0 cheap routing · 512–2048 analysis · -1 hard problems</td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code>from google.genai import types
+
+safe_config = types.GenerateContentConfig(
+    temperature=0.2,
+    top_p=0.95,
+    max_output_tokens=1024,
+    safety_settings=[
+        types.SafetySetting(
+            category=types.HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
+            threshold=types.HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,
+        ),
+        types.SafetySetting(
+            category=types.HarmCategory.HARM_CATEGORY_HARASSMENT,
+            threshold=types.HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE,
+        ),
+    ],
+)</code></pre></div>
+<h4>Scenario → settings matrix</h4>
+<table>
+<tr><th>Scenario</th><th>temp</th><th>top_p</th><th>max tokens</th><th>thinking</th><th>Other</th></tr>
+<tr><td>Router / classifier</td><td>0</td><td>—</td><td>64–256</td><td>0</td><td><code>output_schema</code>, <code>include_contents="none"</code></td></tr>
+<tr><td>Tool-calling worker</td><td>0–0.2</td><td>—</td><td>1024</td><td>low</td><td>Clear tool docstrings</td></tr>
+<tr><td>RAG answerer</td><td>0.2–0.4</td><td>0.9</td><td>1–2k</td><td>low–med</td><td>“Answer only from context; cite sources”</td></tr>
+<tr><td>Financial / credit analysis</td><td>0–0.2</td><td>—</td><td>2–4k</td><td>med–high</td><td>Pro model, schema output, <code>seed</code> in evals</td></tr>
+<tr><td>Creative writing</td><td>0.9–1.2</td><td>0.95</td><td>2–8k</td><td>off</td><td>presence_penalty 0.3</td></tr>
+<tr><td>Code generation</td><td>0.1–0.3</td><td>—</td><td>4–8k</td><td>med</td><td><code>BuiltInCodeExecutor</code> for verification</td></tr>
+<tr><td>Coordinator agent</td><td>0–0.3</td><td>—</td><td>1024</td><td>med</td><td>Precise sub-agent <code>description</code>s</td></tr>
+</table>
+</div>
+
+<div class="subpanel" id="ag-models">
+<table>
+<tr><th>Option</th><th>Code</th><th>Good for</th></tr>
+<tr><td>Gemini Flash (alias)</td><td><code>model="gemini-flash-latest"</code></td><td>Default workhorse: fast and cheap. The alias auto-updates, so pin an exact version for production reproducibility.</td></tr>
+<tr><td>Gemini 2.5 Flash / Pro (pinned)</td><td><code>"gemini-2.5-flash"</code>, <code>"gemini-2.5-pro"</code></td><td>Stable behavior; Pro for complex reasoning. Newer Gemini generations work the same way.</td></tr>
+<tr><td>Vertex AI endpoint / tuned model</td><td><code>model="projects/P/locations/L/endpoints/ID"</code></td><td>Fine-tuned or self-deployed models.</td></tr>
+<tr><td>Other providers via LiteLLM</td><td><code>from google.adk.models.lite_llm import LiteLlm</code><br><code>model=LiteLlm(model="anthropic/claude-…")</code></td><td>Model-agnostic setups, A/B tests, fallbacks. Needs <code>pip install litellm</code> plus the provider key.</td></tr>
+<tr><td>Local (Ollama)</td><td><code>LiteLlm(model="ollama_chat/llama3.1")</code></td><td>Offline dev, privacy. Tool calling quality varies.</td></tr>
+<tr><td>Live / streaming audio</td><td>Live-API Gemini models + <code>runner.run_live(...)</code></td><td>Voice and real-time bidi streaming.</td></tr>
+</table>
+<div class="callout tip"><b>Cost pattern</b>Use a Pro model only where reasoning matters (coordinator, final synthesis). Use Flash for extraction, routing and tool loops. Deterministic code nodes cost zero tokens; Google's ADK 2.0 benchmark reported that a workflow version of a task used roughly half the tokens of a pure LLM loop.</div>
+</div>
+
+<div class="subpanel" id="ag-instr">
+<h4>Writing instructions that work</h4>
+<ul>
+<li><b>Role → goal → rules → tools → output format.</b> Keep each section short.</li>
+<li>Name tools explicitly: <i>“Use <code>get_balance</code> before answering any balance question.”</i></li>
+<li>State <b>stop conditions</b> and what to do when information is missing.</li>
+<li>Inject state with <code>{key}</code> (it raises an error if missing) or <code>{key?}</code> (optional).</li>
+<li>Put rules shared by all agents in <code>GlobalInstructionPlugin</code> on the <code>App</code>.</li>
+</ul>
+<div class="codebox" data-lang="python"><pre><code># Dynamic instruction (callable) — reads state at runtime
+from google.adk.agents.readonly_context import ReadonlyContext
+
+def build_instruction(ctx: ReadonlyContext) -> str:
+    tier = ctx.state.get("user:tier", "standard")
+    extra = "Offer premium escalation." if tier == "gold" else ""
+    return f"You are a banking assistant. Customer tier: {tier}. {extra}"
+
+agent = Agent(name="banker", model="gemini-flash-latest", instruction=build_instruction)</code></pre></div>
+</div>
+
+<div class="subpanel" id="ag-play">
+<div class="tool">
+<h4>🎛 Generation-config playground</h4>
+<p style="margin:0;color:var(--muted);font-size:14px">Pick a preset or move the sliders. The tool explains the effect and writes the code for you.</p>
+<div>
+<button class="btn ghost" onclick="preset('router')">Router</button>
+<button class="btn ghost" onclick="preset('rag')">RAG answer</button>
+<button class="btn ghost" onclick="preset('finance')">Financial analysis</button>
+<button class="btn ghost" onclick="preset('creative')">Creative</button>
+<button class="btn ghost" onclick="preset('code')">Code</button>
+</div>
+<div class="row">
+<label>temperature: <b id="tV">0.2</b><input type="range" id="tR" min="0" max="2" step="0.05" value="0.2"></label>
+<label>top_p: <b id="pV">0.95</b><input type="range" id="pR" min="0.1" max="1" step="0.05" value="0.95"></label>
+<label>max_output_tokens: <b id="mV">1024</b><input type="range" id="mR" min="64" max="8192" step="64" value="1024"></label>
+<label>thinking_budget: <b id="kV">0</b><input type="range" id="kR" min="-1" max="4096" step="1" value="0"></label>
+</div>
+<div class="out" id="genExplain"></div>
+<div class="codebox" data-lang="python"><pre><code id="genCode"></code></pre></div>
+</div>
+</div>
+</section>
+<!-- ===================== MULTI-AGENT ===================== -->
+<section class="tab" id="multi" data-title="3. Multi-Agent Collaboration" data-group="Core building blocks">
+<h2>Multi-agent collaboration (Task API)</h2>
+<p class="lead">A <b>coordinator</b> agent declares <code>sub_agents</code>. ADK auto-generates one <b>delegation tool per sub-agent</b>, named after it. Each sub-agent's <code>mode</code> controls whether it can talk to the user and how control returns.</p>
+
+<h3>The three modes</h3>
+<table>
+<tr><th>Topic</th><th><code>chat</code> (default)</th><th><code>task</code></th><th><code>single_turn</code></th></tr>
+<tr><td>User interaction</td><td>Chats freely</td><td>Asks clarifying questions only</td><td>None</td></tr>
+<tr><td>Control</td><td>Keeps control until a manual hand-off</td><td>Until the task is complete</td><td>Returns right after one turn</td></tr>
+<tr><td>Return to parent</td><td>Manual via <code>transfer_to_agent</code></td><td>Automatic via <code>finish_task</code></td><td>Automatic, with a result</td></tr>
+<tr><td>Parallel execution</td><td>❌</td><td>❌</td><td>✅</td></tr>
+<tr><td>Typical use</td><td>Long specialist conversation (e.g. a “mortgage advisor” takes over)</td><td>Multi-step job needing a missing detail (book a flight, “which date?”)</td><td>Pure function-like worker (lookup, summarise, classify)</td></tr>
+</table>
+
+<div class="callout warn"><b>Rules & gotchas</b>
+<ul style="margin:4px 0">
+<li>Don't set <code>mode</code> on the <b>root</b> agent. It only applies to sub-agents.</li>
+<li><code>task</code>-mode agents must be <b>leaf</b> agents (no sub_agents of their own).</li>
+<li>In Python v2.0.0, <code>task</code> mode was disabled <b>inside graph workflows</b> and was expected to return later. Check your version.</li>
+<li>Agents used as graph nodes default to <code>single_turn</code>. A <code>chat</code> agent is allowed only directly after <code>START</code>.</li>
+<li>Parallel <code>task</code>/<code>single_turn</code> agents run in isolated session branches and can't see each other's events.</li>
+</ul></div>
+
+<h3>Example: a travel planner</h3>
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Agent
+from pydantic import BaseModel
+
+class FlightInput(BaseModel):
+    origin: str
+    destination: str
+    date: str
+
+class FlightResult(BaseModel):
+    flight_id: str
+    price: float
+    confirmed: bool
+
+def get_weather(city: str) -> dict: ...
+def search_flights(origin: str, destination: str, date: str) -> list[dict]: ...
+def book_flight(flight_id: str) -> dict: ...
+
+weather_agent = Agent(
+    name="weather_checker",
+    description="Checks the current weather for a city.",
+    mode="single_turn",          # no user interaction, can run in parallel
+    tools=[get_weather],
+)
+flight_agent = Agent(
+    name="flight_booker",
+    description="Searches for and books flights.",
+    mode="task",                 # may ask the user questions, auto-returns
+    input_schema=FlightInput,
+    output_schema=FlightResult,
+    tools=[search_flights, book_flight],
+)
+root_agent = Agent(
+    name="travel_planner",       # coordinator (no mode!)
+    model="gemini-2.5-pro",
+    instruction="Help plan trips. Use weather_checker and flight_booker as needed.",
+    sub_agents=[weather_agent, flight_agent],
+    # ADK auto-injects tools: weather_checker(...), flight_booker(...)
+)</code></pre></div>
+
+<h3>Delegation options compared</h3>
+<table>
+<tr><th>Technique</th><th>How</th><th>Control returns?</th><th>Best for</th></tr>
+<tr><td>Sub-agent, <code>single_turn</code></td><td><code>sub_agents=[x]</code>, <code>mode="single_turn"</code></td><td>Yes, immediately</td><td>Function-like specialists, parallel fan-out</td></tr>
+<tr><td>Sub-agent, <code>task</code></td><td><code>mode="task"</code></td><td>Yes, on <code>finish_task</code></td><td>Jobs needing clarification</td></tr>
+<tr><td>Sub-agent, <code>chat</code></td><td>default mode</td><td>Only by transfer</td><td>Handing the conversation to an expert</td></tr>
+<tr><td><code>AgentTool</code></td><td><code>tools=[AgentTool(agent=x)]</code></td><td>Yes, as a tool result</td><td>Using an agent strictly as a tool, e.g. wrapping <code>google_search</code> in its own agent</td></tr>
+<tr><td>Graph workflow</td><td><code>Workflow(edges=[...])</code></td><td>Next node in the graph</td><td>Deterministic pipelines</td></tr>
+<tr><td>Remote agent (A2A)</td><td><code>RemoteA2aAgent(name=…, agent_card=…)</code></td><td>Yes</td><td>Cross-team, cross-language agents over the A2A protocol</td></tr>
+</table>
+
+<div class="codebox" data-lang="python"><pre><code># AgentTool — the classic pattern for built-in tools that must live in their own agent
+from google.adk import Agent
+from google.adk.tools import google_search
+from google.adk.tools.agent_tool import AgentTool
+
+search_agent = Agent(
+    name="web_searcher",
+    model="gemini-flash-latest",
+    description="Searches the web and returns a concise, cited summary.",
+    instruction="Search and summarise with source URLs.",
+    tools=[google_search],
+)
+analyst = Agent(
+    name="analyst",
+    model="gemini-2.5-pro",
+    instruction="Answer market questions. Use web_searcher for current facts.",
+    tools=[AgentTool(agent=search_agent), ],   # can be mixed with other function tools
+)</code></pre></div>
+
+<details><summary>Legacy 1.x workflow agents (still available) and their 2.x equivalents</summary>
+<table>
+<tr><th>1.x</th><th>2.x replacement</th></tr>
+<tr><td><code>SequentialAgent(sub_agents=[a,b,c])</code></td><td><code>Workflow(edges=[("START", a, b, c)])</code></td></tr>
+<tr><td><code>ParallelAgent(sub_agents=[a,b])</code></td><td>Fan-out edges + <code>JoinNode</code>, or <code>asyncio.gather(ctx.run_node(...))</code></td></tr>
+<tr><td><code>LoopAgent(sub_agents=[...], max_iterations=5)</code></td><td>Back-edge with a router (<code>"RETRY"</code>/<code>"DONE"</code>), or a dynamic <code>for</code> loop</td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code># 1.x style — works, but prefer graphs in new code
+from google.adk.agents import SequentialAgent, ParallelAgent, LoopAgent
+pipeline = SequentialAgent(name="pipeline", sub_agents=[drafter, reviewer])
+loop = LoopAgent(name="refine", sub_agents=[critic, reviser], max_iterations=3)</code></pre></div>
+</details>
+
+<h3>Design patterns</h3>
+<div class="grid">
+<div class="card"><h4>Coordinator / dispatcher</h4>One router LLM with precise sub-agent descriptions. Keep specialists narrow.</div>
+<div class="card"><h4>Generator → critic</h4>The writer produces and the reviewer scores; loop until it passes or hits N attempts.</div>
+<div class="card"><h4>Fan-out / gather</h4>Parallel <code>single_turn</code> researchers feed a synthesizer.</div>
+<div class="card"><h4>Hierarchical teams</h4>Coordinators of coordinators. Keep depth to 3 or less; deeper trees get hard to debug.</div>
+</div>
+</section>
+<!-- ===================== WORKFLOWS ===================== -->
+<section class="tab" id="workflows" data-title="4. Workflows (Graph & Dynamic)" data-group="Core building blocks">
+<h2>Workflows: graph-based & dynamic <span class="pill new">2.0</span></h2>
+<p class="lead">This is the headline ADK 2 feature. <b>Graph workflows</b> are declarative nodes plus edges. <b>Dynamic workflows</b> are Python code that calls nodes. Both run on the same runtime, with checkpointing, retries, timeouts and human-in-the-loop.</p>
+
+<div class="subtabs" data-group="wf"><button class="active" data-sub="wf-graph">Graph basics</button><button data-sub="wf-route">Routing patterns</button><button data-sub="wf-data">Data handling</button><button data-sub="wf-dyn">Dynamic workflows</button><button data-sub="wf-retry">Retry & timeout</button><button data-sub="wf-hitl">Human-in-the-loop</button></div>
+
+<div class="subpanel active" id="wf-graph">
+<h4>Core vocabulary</h4>
+<table>
+<tr><th>Concept</th><th>API</th><th>Notes</th></tr>
+<tr><td>Workflow</td><td><code>Workflow(name=..., edges=[...])</code></td><td>Is both an agent and a node, so workflows can nest.</td></tr>
+<tr><td>Start</td><td><code>"START"</code> string (or <code>START</code> from <code>google.adk.workflow</code>)</td><td>Entry point of the graph.</td></tr>
+<tr><td>Edge chain</td><td><code>("START", a, b, c)</code></td><td>Runs a → b → c in sequence.</td></tr>
+<tr><td>Conditional edge</td><td><code>(router, {"KEY": node, ...})</code></td><td>Follows the key that the router emits via <code>Event(route=...)</code>.</td></tr>
+<tr><td>Function node</td><td>Any Python function</td><td>The first param <code>node_input</code> receives the previous node's output.</td></tr>
+<tr><td>Agent node</td><td>Any <code>Agent</code></td><td>Defaults to <code>single_turn</code> inside graphs.</td></tr>
+<tr><td>JoinNode</td><td><code>from google.adk.workflow import JoinNode</code></td><td>Fan-in: waits for all predecessors.</td></tr>
+<tr><td>@node</td><td><code>from google.adk.workflow import node</code></td><td>Adds config (name, retry, timeout, rerun_on_resume, ...).</td></tr>
+<tr><td>Terminal node</td><td>—</td><td>Any node without outgoing edges. There's no END sentinel.</td></tr>
+</table>
+<div class="diagram"><svg viewBox="0 0 700 150" width="700">
+<rect class="box3" x="10" y="55" width="70" height="36" rx="18"/><text x="45" y="78" text-anchor="middle">START</text>
+<rect class="box" x="115" y="55" width="130" height="36" rx="8"/><text x="180" y="78" text-anchor="middle">process_message</text>
+<rect class="box2" x="280" y="55" width="90" height="36" rx="8"/><text x="325" y="78" text-anchor="middle">router()</text>
+<rect class="box" x="480" y="10" width="140" height="32" rx="8"/><text x="550" y="31" text-anchor="middle">handle_bug</text>
+<rect class="box" x="480" y="57" width="140" height="32" rx="8"/><text x="550" y="78" text-anchor="middle">handle_billing</text>
+<rect class="box" x="480" y="104" width="140" height="32" rx="8"/><text x="550" y="125" text-anchor="middle">handle_other</text>
+<path class="ln" d="M80 73H115"/><path class="ln" d="M245 73H280"/><path class="ln" d="M370 73L480 26"/><path class="ln" d="M370 73H480"/><path class="ln" d="M370 73L480 120"/>
+<text x="392" y="34" font-size="10">"BUG"</text><text x="392" y="67" font-size="10">"BILLING"</text><text x="392" y="118" font-size="10">"OTHER"</text>
+</svg></div>
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Agent, Event, Workflow
+
+process_message = Agent(
+    name="process_message",
+    model="gemini-flash-latest",
+    instruction="Classify the message as exactly one word: BUG, BILLING or OTHER.",
+)
+
+def router(node_input: str):
+    return Event(route=node_input.strip().upper())   # route key, not output
+
+def handle_bug():
+    return Event(message="Filing a bug ticket...")    # message → shown to the user
+
+def handle_billing():
+    return Event(message="Routing to billing...")
+
+def handle_other():
+    return Event(message="A human will follow up.")
+
+root_agent = Workflow(
+    name="support_router",
+    edges=[
+        ("START", process_message, router),
+        (router, {"BUG": handle_bug, "BILLING": handle_billing, "OTHER": handle_other}),
+    ],
+)</code></pre></div>
+<div class="callout tip"><b>Why graphs?</b>The LLM only does the fuzzy part (classification). Routing is plain code: testable, cheap and auditable. Use <code>adk web</code> → <b>Graph</b> view to see the compiled graph.</div>
+<div class="callout"><b>YAML graphs</b>Since 2.9 you can author and load ADK 2.0 graphs from declarative YAML config, which is handy for non-developers or config-driven pipelines.</div>
+</div>
+
+<div class="subpanel" id="wf-route">
+<h4>1 · Sequential</h4>
+<div class="codebox" data-lang="python"><pre><code>edges=[("START", task_A, task_B, task_C)]          # A → B → C</code></pre></div>
+<h4>2 · Branch (if / else)</h4>
+<div class="codebox" data-lang="python"><pre><code>def router(node_input: str):
+    if "urgent" in node_input.lower():
+        return Event(route="FAST")
+    return Event(route="NORMAL")
+
+edges=[("START", intake, router),
+       (router, {"FAST": fast_lane, "NORMAL": normal_lane})]
+# DEFAULT_ROUTE matches when no other route from the same node matches (see docs).</code></pre></div>
+<h4>3 · Multi-route (fan-out on several keys)</h4>
+<div class="codebox" data-lang="python"><pre><code>def router(node_input: str):
+    routes = [r.strip() for r in node_input.split(",")]   # e.g. "BUG,BILLING"
+    return Event(route=routes)                             # a list → several branches</code></pre></div>
+<h4>4 · Parallel fan-out + JoinNode (fan-in)</h4>
+<div class="codebox" data-lang="python"><pre><code>from google.adk.workflow import JoinNode
+
+join = JoinNode(name="merge_research")
+edges=[
+    ("START", news_researcher, join),
+    ("START", filings_researcher, join),
+    ("START", social_researcher, join),
+    (join, synthesizer),          # gets the combined outputs
+]</code></pre></div>
+<h4>5 · Loop with a back-edge (maker / checker)</h4>
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Context, Event, Workflow
+
+async def init(attempts: int = 0):
+    yield Event(state={"attempts": 0})
+
+def check(node_input: str, ctx: Context):
+    n = ctx.state.get("attempts", 0)
+    if "APPROVED" in node_input or n &gt;= 3:        # ALWAYS bound your loop
+        return Event(route="DONE", output=node_input)
+    return Event(route="RETRY", state={"attempts": n + 1})
+
+root_agent = Workflow(
+    name="draft_review_loop",
+    edges=[
+        ("START", init, drafter, reviewer, check),
+        (check, {"RETRY": drafter, "DONE": publish}),
+    ],
+)</code></pre></div>
+<h4>6 · Nested workflows</h4>
+<div class="codebox" data-lang="python"><pre><code>kyc_flow = Workflow(name="kyc", edges=[("START", collect_docs, verify_id)])
+loan_flow = Workflow(name="loan", edges=[("START", score_credit, price_loan)])
+
+root_agent = Workflow(
+    name="onboarding",
+    edges=[("START", classify, router),
+           (router, {"KYC": kyc_flow, "LOAN": loan_flow})],
+)</code></pre></div>
+<div class="callout bad"><b>Graph limitations</b>
+<ul style="margin:4px 0">
+<li>A cycle must contain at least one <b>conditional</b> edge. All-unconditional cycles are rejected when the workflow is built.</li>
+<li>Cycles are <b>not auto-bounded</b>. Use a counter in state, or a dynamic workflow.</li>
+<li>Only <b>one terminal node may produce output</b>. Merge parallel ends with a <code>JoinNode</code>, or you get a <code>ValueError</code>.</li>
+<li>Every JoinNode predecessor must produce output. Attach retries to flaky ones.</li>
+<li>A route key with no matching edge doesn't raise an error; the branch just stops. Validate route values.</li>
+</ul></div>
+</div>
+
+<div class="subpanel" id="wf-data">
+<table>
+<tr><th>Channel</th><th>Set with</th><th>Visible to</th><th>Use for</th></tr>
+<tr><td><b>output</b></td><td><code>return value</code> or <code>Event(output=...)</code></td><td>The next node's <code>node_input</code></td><td>Main data flow. One output per execution.</td></tr>
+<tr><td><b>message</b></td><td><code>Event(message="...")</code></td><td>The user only (not the next node)</td><td>Progress updates, final answers</td></tr>
+<tr><td><b>route</b></td><td><code>Event(route="KEY")</code> or a list</td><td>The graph engine</td><td>Branching. Independent of output, so both can be set in one event.</td></tr>
+<tr><td><b>state</b></td><td><code>Event(state={...})</code>; read <code>ctx.state[...]</code></td><td>All later nodes, the whole session, and <code>{key}</code> in instructions</td><td>Counters, flags, small results. <b>Not large data</b> (use artifacts).</td></tr>
+<tr><td><b>output_key</b></td><td><code>Agent(output_key="x")</code></td><td>state["x"]</td><td>Hand an agent's answer to a later agent's instruction</td></tr>
+<tr><td><b>schemas</b></td><td><code>input_schema</code> / <code>output_schema</code></td><td>Validation at node boundaries</td><td>Typed contracts between steps</td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Agent, Event, Workflow
+from pydantic import BaseModel
+
+class CityTime(BaseModel):
+    time_info: str
+    city: str
+
+def lookup_time(node_input: str):
+    return Event(output=CityTime(time_info="10:10 AM", city=node_input))
+
+city_report_agent = Agent(
+    name="city_report_agent",
+    model="gemini-flash-latest",
+    input_schema=CityTime,      # validates the structured input
+    instruction="You receive a CityTime. Reply with one sentence stating the time in that city.",
+)
+
+root_agent = Workflow(
+    name="root_agent",
+    edges=[("START", city_generator_agent, lookup_time, city_report_agent)],
+)</code></pre></div>
+<div class="callout warn"><b>Common confusion</b><code>{key}</code> placeholders in an instruction read <b>session state</b>, not <code>node_input</code>. To use node data in a prompt, write it to state first, with <code>output_key</code> or <code>Event(state=...)</code>.</div>
+</div>
+
+<div class="subpanel" id="wf-dyn">
+<p>Use dynamic workflows when the control flow is hard to draw: data-dependent loops, recursion, “try A, else B, else C”, or per-item parallelism. <code>ctx.run_node()</code> returns the child's output <b>directly</b>, with no state plumbing. Successful sub-nodes are <b>skipped on resume</b> (automatic checkpointing).</p>
+<div class="codebox" data-lang="python"><pre><code>import asyncio
+from typing import Any
+from google.adk import Agent, Context, Workflow
+from google.adk.workflow import node
+
+summarizer = Agent(
+    name="summarizer",
+    model="gemini-flash-latest",
+    instruction="Summarize the given document in 3 bullet points.",
+)
+
+@node(name="fetch_doc")
+async def fetch_doc(node_input: str) -> str:
+    return f"(contents of {node_input})"           # call your API here
+
+@node(rerun_on_resume=True)                         # orchestrators need this for HITL/resume
+async def research(ctx: Context, node_input: str) -> str:
+    urls = [u.strip() for u in node_input.split(",")]
+
+    # parallel per-item work; use_sub_branch isolates each run's events
+    docs = await asyncio.gather(*[
+        ctx.run_node(fetch_doc, node_input=u, use_sub_branch=True) for u in urls
+    ])
+    summaries = await asyncio.gather(*[
+        ctx.run_node(summarizer, node_input=d, use_sub_branch=True) for d in docs
+    ])
+
+    # data-dependent loop with a hard bound
+    combined = "\n".join(map(str, summaries))
+    for _ in range(3):
+        if len(combined) &lt; 2000:
+            break
+        combined = await ctx.run_node(summarizer, node_input=combined)
+    return combined
+
+root_agent = Workflow(name="root_agent", edges=[("START", research)])</code></pre></div>
+<table>
+<tr><th>API</th><th>Purpose</th></tr>
+<tr><td><code>@node(name=..., rerun_on_resume=..., retry_config=..., timeout=...)</code></td><td>Turns a function into a workflow node</td></tr>
+<tr><td><code>await ctx.run_node(n, node_input=..., use_sub_branch=..., run_id=...)</code></td><td>Runs a child node and returns its output. Custom <code>run_id</code> is discouraged and must contain a non-numeric character.</td></tr>
+<tr><td><code>FunctionNode(func=..., name=...)</code></td><td>Wraps an external function explicitly, or creates several configured copies of one</td></tr>
+<tr><td><code>@node(parallel_worker=True, max_parallel_workers=N)</code></td><td>Runs the node once per item of a list input (graph-level parallel map)</td></tr>
+</table>
+<h4>Graph vs dynamic: decision table</h4>
+<table>
+<tr><th>Need</th><th>Graph</th><th>Dynamic</th></tr>
+<tr><td>Fixed, reviewable process (compliance)</td><td>✅ best</td><td>OK</td></tr>
+<tr><td>Visual debugging in <code>adk web</code></td><td>✅ full graph</td><td>Timeline only</td></tr>
+<tr><td>Loops bounded by data, recursion</td><td>Awkward</td><td>✅ best</td></tr>
+<tr><td>Per-item parallelism</td><td><code>parallel_worker</code></td><td>✅ <code>asyncio.gather</code></td></tr>
+<tr><td>Non-developers edit the flow</td><td>✅ (YAML)</td><td>❌</td></tr>
+</table>
+</div>
+
+<div class="subpanel" id="wf-retry">
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Event, Workflow
+from google.adk.workflow import node, RetryConfig, NodeTimeoutError
+
+class ServiceUnavailableError(Exception):
+    """Transient failure from a remote service."""
+
+@node(
+    retry_config=RetryConfig(
+        max_attempts=3,          # 1 original + 2 retries (0 or 1 = no retry)
+        initial_delay=1.0,       # seconds before first retry
+        max_delay=10.0,          # cap on back-off delay
+        backoff_factor=2.0,      # exponential growth
+        jitter=True,             # randomise delays (avoid thundering herd)
+        exceptions=[ServiceUnavailableError],   # only retry these
+    ),
+    timeout=15.0,                # per attempt → NodeTimeoutError
+)
+async def fetch_rates(node_input: str):
+    return await call_rate_api(node_input)   # let exceptions PROPAGATE
+
+def report(node_input):
+    return Event(message=f"Rates: {node_input}")
+
+root_agent = Workflow(name="rates", edges=[("START", fetch_rates, report)])</code></pre></div>
+<table>
+<tr><th>RetryConfig field</th><th>Meaning</th><th>Guidance</th></tr>
+<tr><td><code>max_attempts</code></td><td>Total attempts (default 5)</td><td>3 for user-facing work; 5+ for batch jobs</td></tr>
+<tr><td><code>initial_delay</code></td><td>First wait in seconds (default 1.0)</td><td>1–2 s for LLM 429s</td></tr>
+<tr><td><code>max_delay</code></td><td>Upper bound per wait</td><td>Keep it below your SLA</td></tr>
+<tr><td><code>backoff_factor</code></td><td>Multiplier per retry</td><td>2.0 is standard</td></tr>
+<tr><td><code>jitter</code></td><td>Random spread on delays</td><td>Keep it on when running concurrently</td></tr>
+<tr><td><code>exceptions</code></td><td>Which exception types are retryable</td><td>Don't retry validation or auth errors</td></tr>
+</table>
+<div class="callout bad"><b>Anti-pattern</b><code>try: ... except Exception: return "error"</code> inside a node <b>hides</b> the failure, so retries never fire. Catch only what you can actually handle, and <b>never</b> catch <code>BaseException</code>.</div>
+<div class="callout warn"><b>Timeout caveat</b>A timeout can't interrupt <b>blocking</b> synchronous code such as <code>time.sleep</code> or a sync HTTP client. Use async I/O (<code>httpx.AsyncClient</code>, <code>asyncio.sleep</code>) for timeouts to work.</div>
+</div>
+
+<div class="subpanel" id="wf-hitl">
+<p>ADK has <b>two separate</b> human-in-the-loop mechanisms. Don't mix them up:</p>
+<table>
+<tr><th></th><th><code>RequestInput</code> node <span class="pill new">2.0</span></th><th>Tool confirmation</th></tr>
+<tr><td>Level</td><td>Workflow / graph</td><td>Inside an LLM agent's tool call</td></tr>
+<tr><td>Who decides to ask</td><td>Your code (deterministic)</td><td>Triggered when the model calls the tool</td></tr>
+<tr><td>Good for</td><td>Approvals, data entry, review checkpoints</td><td>“Are you sure you want to transfer $5,000?”</td></tr>
+<tr><td>API</td><td><code>yield RequestInput(message=...)</code></td><td><code>FunctionTool(fn, require_confirmation=True)</code> or <code>tool_context.request_confirmation(...)</code></td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code># Graph HITL node — no model needed, deterministic pause
+from google.adk import Workflow, Event
+from google.adk.events import RequestInput
+
+def ask_amount():
+    yield RequestInput(message="Enter the refund amount (USD):")
+
+def approve_or_reject(node_input):
+    amount = float(node_input)
+    if amount &gt; 200:
+        return Event(route="MANAGER")
+    return Event(route="AUTO")
+
+def ask_manager():
+    yield RequestInput(message="Manager approval needed. Approve? (yes/no)")
+
+def finish(node_input=None):
+    return Event(message="Refund processed.")
+
+root_agent = Workflow(
+    name="refund_flow",
+    edges=[
+        ("START", ask_amount, approve_or_reject),
+        (approve_or_reject, {"AUTO": finish, "MANAGER": ask_manager}),
+        (ask_manager, finish),
+    ],
+)
+# The reply to the pause becomes the next node's node_input.
+# In dynamic workflows the PARENT orchestrator node must use @node(rerun_on_resume=True).</code></pre></div>
+<div class="codebox" data-lang="python"><pre><code># Tool confirmation — inside an LLM agent
+from google.adk import Agent
+from google.adk.tools import FunctionTool, ToolContext
+
+def transfer_funds(amount: float, to_account: str) -> dict:
+    """Transfer money between accounts."""
+    return {"status": "done", "amount": amount}
+
+def delete_record(record_id: str, tool_context: ToolContext) -> dict:
+    """Delete a record (asks for confirmation with a custom payload)."""
+    confirmation = tool_context.tool_confirmation
+    if not confirmation:
+        tool_context.request_confirmation(
+            hint=f"Confirm deletion of {record_id}?", payload={"approved": False}
+        )
+        return {"status": "awaiting confirmation"}
+    if not confirmation.confirmed:
+        return {"status": "rejected"}
+    return {"status": "deleted", "id": record_id}
+
+agent = Agent(
+    name="ops",
+    model="gemini-flash-latest",
+    tools=[FunctionTool(transfer_funds, require_confirmation=True), delete_record],
+)</code></pre></div>
+<div class="callout"><b>Durable pauses</b>The workflow durably waits (minutes or days) without burning compute, as long as you use a persistent session service (Database/Vertex). With <code>InMemorySessionService</code>, a restart loses the pause.</div>
+</div>
+</section>
+<!-- ===================== TOOLS ===================== -->
+<section class="tab" id="tools" data-title="5. Tools" data-group="Core building blocks">
+<h2>Tools: giving agents abilities</h2>
+<p class="lead">The model only sees a tool's <b>name, docstring and type hints</b>. That's your API contract with the LLM, so write it carefully.</p>
+
+<div class="subtabs" data-group="tl"><button class="active" data-sub="tl-fn">Function tools</button><button data-sub="tl-built">Built-in tools</button><button data-sub="tl-mcp">MCP / OpenAPI</button><button data-sub="tl-long">Long-running & auth</button><button data-sub="tl-bp">Best practices</button></div>
+
+<div class="subpanel active" id="tl-fn">
+<div class="codebox" data-lang="python"><pre><code>from google.adk.tools import ToolContext
+
+def get_account_balance(account_id: str, currency: str = "USD",
+                        tool_context: ToolContext = None) -> dict:
+    """Get the current balance of a customer account.
+
+    Use this whenever the user asks about balances or available funds.
+
+    Args:
+        account_id: The 10-digit account number.
+        currency: ISO currency code for the result. Defaults to USD.
+
+    Returns:
+        dict with 'status' ('success' | 'error') and 'balance' or 'error_message'.
+    """
+    if not account_id.isdigit() or len(account_id) != 10:
+        return {"status": "error", "error_message": "account_id must be 10 digits"}
+    tool_context.state["last_account"] = account_id    # write state from a tool
+    return {"status": "success", "balance": 1520.33, "currency": currency}</code></pre></div>
+<table>
+<tr><th>Element</th><th>Rule</th></tr>
+<tr><td>Name</td><td>verb_noun, descriptive (<code>search_flights</code>, not <code>tool1</code>)</td></tr>
+<tr><td>Docstring</td><td>What it does, <b>when to use it</b>, args, return shape</td></tr>
+<tr><td>Params</td><td>JSON-serialisable types with type hints. Avoid <code>*args</code>/<code>**kwargs</code>. Defaults make a param optional.</td></tr>
+<tr><td>Return</td><td>A <b>dict</b> with a <code>status</code> key. A non-dict gets wrapped as <code>{"result": ...}</code>.</td></tr>
+<tr><td><code>tool_context</code></td><td>Optional special param (hidden from the LLM): <code>.state</code>, <code>.save_artifact()</code>, <code>.load_artifact()</code>, <code>.search_memory()</code>, <code>.actions</code> (e.g. <code>skip_summarization</code>, <code>escalate</code>), <code>.request_confirmation()</code></td></tr>
+<tr><td>Async</td><td><code>async def</code> tools are supported and preferred for I/O</td></tr>
+</table>
+<p>ADK runs <b>parallel function calls</b> concurrently when the model emits several in one turn, so make tools async and thread-safe.</p>
+</div>
+
+<div class="subpanel" id="tl-built">
+<table>
+<tr><th>Tool</th><th>Import</th><th>Purpose</th><th>Notes</th></tr>
+<tr><td><code>google_search</code></td><td><code>from google.adk.tools import google_search</code></td><td>Web grounding</td><td>Gemini models only. Historically had to be the only tool in its agent, so wrap it with <code>AgentTool</code> to mix.</td></tr>
+<tr><td><code>BuiltInCodeExecutor</code></td><td><code>from google.adk.code_executors import BuiltInCodeExecutor</code></td><td>Model runs Python in a sandbox</td><td>Set as <code>code_executor=</code>, not in tools</td></tr>
+<tr><td><code>VertexAiSearchTool</code></td><td><code>from google.adk.tools import VertexAiSearchTool</code></td><td>Enterprise search over your data stores</td><td><code>VertexAiSearchTool(data_store_id="projects/…/dataStores/…")</code></td></tr>
+<tr><td><code>VertexAiRagRetrieval</code></td><td><code>google.adk.tools.retrieval.vertex_ai_rag_retrieval</code></td><td>RAG Engine corpus retrieval</td><td>See the RAG tab</td></tr>
+<tr><td><code>load_memory</code> / <code>PreloadMemoryTool</code></td><td><code>from google.adk.tools import load_memory</code></td><td>Long-term memory retrieval</td><td>See the Memory tab</td></tr>
+<tr><td><code>load_artifacts</code></td><td><code>from google.adk.tools import load_artifacts</code></td><td>Let the model read saved files</td><td>Needs an artifact service</td></tr>
+<tr><td><code>url_context</code></td><td><code>from google.adk.tools import url_context</code></td><td>Read URLs the user gives</td><td>Gemini 2.x+</td></tr>
+<tr><td><code>AgentTool</code></td><td><code>from google.adk.tools.agent_tool import AgentTool</code></td><td>Use an agent as a tool</td><td><code>skip_summarization=True</code> to pass the output raw</td></tr>
+<tr><td>BigQuery / Spanner / Bigtable toolsets</td><td><code>google.adk.tools.bigquery</code>, …</td><td>Query data warehouses</td><td>Use read-only credentials in prod</td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Agent
+from google.adk.code_executors import BuiltInCodeExecutor
+
+data_analyst = Agent(
+    name="data_analyst",
+    model="gemini-2.5-flash",
+    instruction="Compute answers by writing and executing Python. Show the final number.",
+    code_executor=BuiltInCodeExecutor(),
+)</code></pre></div>
+</div>
+
+<div class="subpanel" id="tl-mcp">
+<p><b>MCP (Model Context Protocol)</b> lets you plug in any MCP server's tools: filesystem, GitHub, databases, Google Maps and more.</p>
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Agent
+from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import (
+    StdioConnectionParams, StreamableHTTPConnectionParams)
+from mcp import StdioServerParameters
+
+# Local MCP server over stdio
+fs_tools = McpToolset(
+    connection_params=StdioConnectionParams(
+        server_params=StdioServerParameters(
+            command="npx",
+            args=["-y", "@modelcontextprotocol/server-filesystem", "/data/reports"],
+        ),
+        timeout=30,
+    ),
+    tool_filter=["read_file", "list_directory"],   # expose only what you need
+)
+
+# Remote MCP server over HTTP
+remote_tools = McpToolset(
+    connection_params=StreamableHTTPConnectionParams(
+        url="https://mcp.example.com/mcp",
+        headers={"Authorization": "Bearer ..."},
+    )
+)
+
+agent = Agent(name="files_agent", model="gemini-flash-latest",
+              instruction="Help the user read reports.", tools=[fs_tools, remote_tools])</code></pre></div>
+<div class="codebox" data-lang="python"><pre><code># OpenAPI spec → tools automatically (one tool per operation)
+from google.adk.tools.openapi_tool.openapi_spec_parser.openapi_toolset import OpenAPIToolset
+
+spec = open("petstore.json").read()
+petstore = OpenAPIToolset(spec_str=spec, spec_str_type="json")
+agent = Agent(name="pets", model="gemini-flash-latest", tools=[petstore])</code></pre></div>
+<div class="callout tip"><b>Exposing your ADK tools as an MCP server</b>The reverse also works: wrap ADK tools in an MCP server so other clients (Claude, IDEs) can use them.</div>
+</div>
+
+<div class="subpanel" id="tl-long">
+<div class="codebox" data-lang="python"><pre><code># Long-running tool: returns immediately with a ticket; the result arrives later
+from google.adk.tools import LongRunningFunctionTool
+
+def request_credit_review(application_id: str) -> dict:
+    """Submit an application for human credit review. Returns a ticket."""
+    return {"status": "pending", "ticket_id": "CR-1042"}
+
+review_tool = LongRunningFunctionTool(func=request_credit_review)
+# Later, your app sends a FunctionResponse with the same call id to resume the agent.</code></pre></div>
+<table>
+<tr><th>Auth option</th><th>When</th></tr>
+<tr><td>API key in the tool (env var)</td><td>Simple internal APIs</td></tr>
+<tr><td><code>auth_scheme</code> / <code>auth_credential</code> on OpenAPI/MCP toolsets</td><td>OAuth2, service accounts, OpenID Connect</td></tr>
+<tr><td><code>@node(auth_config=...)</code> <span class="pill new">2.0</span></td><td>Gate a workflow node behind an OAuth flow</td></tr>
+<tr><td>Secret Manager + service account</td><td>Production on Cloud Run / Agent Engine</td></tr>
+</table>
+</div>
+
+<div class="subpanel" id="tl-bp">
+<ul>
+<li><b>Fewer, sharper tools.</b> More than about 15–20 tools per agent hurts selection accuracy, so split them across specialist sub-agents.</li>
+<li><b>Return errors as data</b> (<code>{"status":"error","error_message":...}</code>) for <i>expected</i> failures so the model can recover. Let <i>unexpected</i> exceptions raise so retries kick in.</li>
+<li><b>Validate inputs</b> inside the tool. Never trust model-generated arguments for money movement or SQL.</li>
+<li><b>Keep outputs small.</b> Return summaries or IDs, and store big payloads as artifacts.</li>
+<li><b>Idempotency</b> for retried tools: pass a request ID so a retry doesn't double-book.</li>
+<li><b>Least privilege.</b> Use <code>tool_filter</code> on MCP and read-only DB roles.</li>
+<li>Use <code>before_tool_callback</code> for policy checks (see the Callbacks tab).</li>
+</ul>
+</div>
+</section>
+
+<!-- ===================== STATE / SESSIONS / MEMORY ===================== -->
+<section class="tab" id="state" data-title="6. State, Sessions, Memory, Artifacts" data-group="Core building blocks">
+<h2>State, sessions, memory & artifacts</h2>
+<p class="lead">This is where data lives. A <b>session</b> is one conversation (events + state). <b>Memory</b> is searchable knowledge across sessions. <b>Artifacts</b> are versioned files and blobs.</p>
+
+<h3>State scopes (key prefixes)</h3>
+<table>
+<tr><th>Prefix</th><th>Scope</th><th>Persists?</th><th>Example</th></tr>
+<tr><td><i>(none)</i></td><td>This session</td><td>With a persistent session service</td><td><code>state["cart"]</code></td></tr>
+<tr><td><code>user:</code></td><td>All sessions of this user in this app</td><td>Yes</td><td><code>state["user:preferred_lang"]</code></td></tr>
+<tr><td><code>app:</code></td><td>All users of the app</td><td>Yes</td><td><code>state["app:fx_rates_date"]</code></td></tr>
+<tr><td><code>temp:</code></td><td>The current invocation only</td><td>Never</td><td><code>state["temp:raw_api_json"]</code></td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code># Ways to WRITE state
+Agent(..., output_key="summary")                        # agent final answer → state
+tool_context.state["user:tier"] = "gold"                # from a tool
+callback_context.state["temp:start_ts"] = time.time()   # from a callback
+yield Event(state={"attempts": 1})                      # from a workflow node (2.x)
+
+# Ways to READ state
+instruction="Summarise for a {user:tier} customer: {summary}"   # templating
+ctx.state.get("attempts")                                # in nodes / callbacks / tools</code></pre></div>
+<div class="callout bad"><b>Don't</b> mutate <code>session.state</code> on a session object you fetched outside the runner. Changes aren't recorded as events and are lost. Always write through a context or an event.</div>
+
+<h3>Session services</h3>
+<table>
+<tr><th>Service</th><th>Code</th><th>Use for</th></tr>
+<tr><td>In-memory</td><td><code>InMemorySessionService()</code></td><td>Dev and tests (lost on restart)</td></tr>
+<tr><td>Database (SQLAlchemy)</td><td><code>DatabaseSessionService(db_url="postgresql+asyncpg://…")</code> or <code>"sqlite+aiosqlite:///./s.db"</code></td><td>Self-hosted prod, Cloud Run + Cloud SQL</td></tr>
+<tr><td>Vertex AI (Agent Engine)</td><td><code>VertexAiSessionService(project=, location=)</code></td><td>Managed, scalable; pairs with Agent Engine</td></tr>
+<tr><td>CLI flag</td><td><code>adk web --session_service_uri=sqlite:///s.db</code></td><td>Persistent dev UI</td></tr>
+</table>
+<div class="callout warn"><b>2.0 schema note</b>Sessions created by 2.x add <code>node_info</code> and <code>output</code> to events. If you have a custom DB schema or JSON validator, update it. Don't point 1.x (&lt;1.28) apps at a 2.x database.</div>
+
+<h3>Long-term memory</h3>
+<table>
+<tr><th>Service</th><th>Persistence</th><th>Search</th><th>Use for</th></tr>
+<tr><td><code>InMemoryMemoryService</code></td><td>None</td><td>Keyword</td><td>Prototyping</td></tr>
+<tr><td><code>VertexAiMemoryBankService</code></td><td>Managed (Agent Engine Memory Bank)</td><td>Semantic; the LLM <b>extracts and consolidates</b> facts</td><td>Personalisation across sessions (“remembers I prefer email”)</td></tr>
+<tr><td><code>VertexAiRagMemoryService</code></td><td>RAG Engine corpus</td><td>Vector</td><td>Memory stored as searchable chunks</td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Agent
+from google.adk.memory import VertexAiMemoryBankService
+from google.adk.runners import Runner
+from google.adk.sessions import VertexAiSessionService
+from google.adk.tools import load_memory
+from google.adk.tools.preload_memory_tool import PreloadMemoryTool
+
+memory_service = VertexAiMemoryBankService(
+    project="my-project", location="us-central1", agent_engine_id="1234567890")
+
+agent = Agent(
+    name="assistant",
+    model="gemini-flash-latest",
+    instruction="Personalise answers. Use memory when the answer might be in past chats.",
+    tools=[PreloadMemoryTool()],   # option 1: auto-retrieve every turn
+    # tools=[load_memory],         # option 2: the model decides when to search
+)
+
+async def after_agent_save(callback_context):
+    # Push the finished session into memory (generates or consolidates memories).
+    # This pattern comes from the Memory Bank quickstart; newer releases may add a public helper.
+    await callback_context._invocation_context.memory_service.add_session_to_memory(
+        callback_context._invocation_context.session)
+
+agent.after_agent_callback = after_agent_save
+runner = Runner(agent=agent, app_name="app",
+                session_service=VertexAiSessionService(project="my-project", location="us-central1"),
+                memory_service=memory_service)
+# CLI: adk web --memory_service_uri="agentengine://1234567890"</code></pre></div>
+<table>
+<tr><th>Choice</th><th>Pros</th><th>Cons</th></tr>
+<tr><td><code>PreloadMemoryTool</code></td><td>Never forgets to look</td><td>Extra latency and tokens on every turn</td></tr>
+<tr><td><code>load_memory</code></td><td>Only searches when needed</td><td>The model may skip it, so say when to use it in the instruction</td></tr>
+<tr><td>Custom tool calling <code>tool_context.search_memory(q)</code></td><td>Full control over query and format</td><td>More code</td></tr>
+</table>
+
+<h3>Artifacts (files)</h3>
+<div class="codebox" data-lang="python"><pre><code>from google.genai import types
+from google.adk.artifacts import InMemoryArtifactService, GcsArtifactService
+
+# in a tool / callback
+part = types.Part.from_bytes(data=pdf_bytes, mime_type="application/pdf")
+version = await tool_context.save_artifact("user:statement.pdf", part)   # user: = cross-session
+loaded = await tool_context.load_artifact("user:statement.pdf")          # latest version
+
+runner = Runner(..., artifact_service=GcsArtifactService(bucket_name="my-adk-artifacts"))</code></pre></div>
+
+<h3>Long conversations: context management</h3>
+<table>
+<tr><th>Technique</th><th>How</th><th>Effect</th></tr>
+<tr><td>Event compaction</td><td><code>App(..., events_compaction_config=EventsCompactionConfig(compaction_interval=…, overlap_size=…))</code></td><td>Summarises old turns to keep the context small</td></tr>
+<tr><td>Context caching</td><td><code>App(..., context_cache_config=ContextCacheConfig(...))</code></td><td>Reuses a cached long prefix (instructions, docs), so it's cheaper and faster</td></tr>
+<tr><td><code>include_contents="none"</code></td><td>On worker agents</td><td>Workers don't see the full chat</td></tr>
+<tr><td>Artifacts, not state</td><td>Store big blobs as artifacts</td><td>State stays small and fast</td></tr>
+</table>
+</section>
+<!-- ===================== RAG ===================== -->
+<section class="tab" id="rag" data-title="7. RAG (Retrieval-Augmented Generation)" data-group="Knowledge & data">
+<h2>RAG with ADK</h2>
+<p class="lead">RAG means <b>retrieve</b> relevant chunks from your data and <b>generate</b> an answer grounded in them. In ADK, retrieval is just a <b>tool</b> (or a workflow node), so you can pick a managed option or build your own.</p>
+
+<div class="diagram"><svg viewBox="0 0 760 170" width="760">
+<text x="10" y="16" font-weight="600">Ingestion (offline)</text>
+<rect class="box" x="10" y="26" width="100" height="34" rx="6"/><text x="60" y="47" text-anchor="middle">Docs / PDFs</text>
+<rect class="box" x="140" y="26" width="100" height="34" rx="6"/><text x="190" y="47" text-anchor="middle">Parse + chunk</text>
+<rect class="box" x="270" y="26" width="100" height="34" rx="6"/><text x="320" y="47" text-anchor="middle">Embed</text>
+<rect class="box2" x="400" y="26" width="120" height="34" rx="6"/><text x="460" y="47" text-anchor="middle">Vector index</text>
+<path class="ln" d="M110 43H140M240 43H270M370 43H400"/>
+<text x="10" y="96" font-weight="600">Query (online)</text>
+<rect class="box3" x="10" y="106" width="100" height="34" rx="6"/><text x="60" y="127" text-anchor="middle">User question</text>
+<rect class="box" x="140" y="106" width="100" height="34" rx="6"/><text x="190" y="127" text-anchor="middle">Embed query</text>
+<rect class="box2" x="270" y="106" width="100" height="34" rx="6"/><text x="320" y="127" text-anchor="middle">Top-k search</text>
+<rect class="box" x="400" y="106" width="120" height="34" rx="6"/><text x="460" y="127" text-anchor="middle">(Re-rank)</text>
+<rect class="box" x="550" y="106" width="190" height="34" rx="6"/><text x="645" y="127" text-anchor="middle">Agent answers + cites</text>
+<path class="ln" d="M110 123H140M240 123H270M370 123H400M520 123H550"/><path class="ln" d="M460 60V106" stroke-dasharray="4"/>
+</svg></div>
+
+<div class="subtabs" data-group="rg"><button class="active" data-sub="rg-opts">Options</button><button data-sub="rg-engine">Vertex AI RAG Engine</button><button data-sub="rg-search">Vertex AI Search</button><button data-sub="rg-custom">Custom RAG</button><button data-sub="rg-params">Parameters & tuning</button><button data-sub="rg-adv">Advanced patterns</button></div>
+
+<div class="subpanel active" id="rg-opts">
+<table>
+<tr><th>Option</th><th>Effort</th><th>Good for</th><th>Trade-offs</th></tr>
+<tr><td><b>Vertex AI RAG Engine</b> (<code>VertexAiRagRetrieval</code>)</td><td>Low</td><td>Managed corpus, chunking and embedding; quick enterprise RAG</td><td>GCP lock-in; less control over chunking details</td></tr>
+<tr><td><b>Vertex AI Search</b> (<code>VertexAiSearchTool</code>)</td><td>Low</td><td>Enterprise search over websites, GCS and structured data, with built-in ranking</td><td>A search product: fewer knobs, licensing cost</td></tr>
+<tr><td><b>Google Search grounding</b> (<code>google_search</code>)</td><td>None</td><td>Public, current web facts</td><td>Not for private data</td></tr>
+<tr><td><b>Custom tool</b> (Chroma, pgvector, Pinecone, Elastic, AlloyDB, BigQuery vector search…)</td><td>Medium–High</td><td>Full control: hybrid search, metadata filters, re-ranking, on-prem</td><td>You own ingestion, scaling and quality</td></tr>
+<tr><td><b>Memory as RAG</b> (<code>VertexAiRagMemoryService</code>)</td><td>Low</td><td>Recalling past conversations</td><td>Not for document corpora</td></tr>
+</table>
+</div>
+
+<div class="subpanel" id="rg-engine">
+<div class="codebox" data-lang="python"><pre><code># 1) One-time: create a corpus and import files (Vertex AI SDK)
+import vertexai
+from vertexai import rag
+
+vertexai.init(project="my-project", location="us-central1")
+
+corpus = rag.create_corpus(
+    display_name="credit-policies",
+    backend_config=rag.RagVectorDbConfig(
+        rag_embedding_model_config=rag.RagEmbeddingModelConfig(
+            vertex_prediction_endpoint=rag.VertexPredictionEndpoint(
+                publisher_model="publishers/google/models/gemini-embedding-001"
+            )
+        )
+    ),
+)
+rag.import_files(
+    corpus.name,
+    ["gs://my-bucket/policies/"],
+    transformation_config=rag.TransformationConfig(
+        chunking_config=rag.ChunkingConfig(chunk_size=512, chunk_overlap=100)
+    ),
+)</code></pre></div>
+<div class="codebox" data-lang="python"><pre><code># 2) Agent with a RAG retrieval tool
+from google.adk import Agent
+from google.adk.tools.retrieval.vertex_ai_rag_retrieval import VertexAiRagRetrieval
+from vertexai.preview import rag
+
+policy_retriever = VertexAiRagRetrieval(
+    name="retrieve_credit_policy",
+    description="Retrieve passages from the internal credit policy manual.",
+    rag_resources=[rag.RagResource(rag_corpus="projects/P/locations/L/ragCorpora/ID")],
+    similarity_top_k=8,              # how many chunks to return
+    vector_distance_threshold=0.6,   # drop weak matches
+)
+
+policy_agent = Agent(
+    name="policy_qa",
+    model="gemini-2.5-flash",
+    instruction=(
+        "Answer questions about credit policy ONLY from retrieved passages. "
+        "Always call retrieve_credit_policy first. Cite the section/title of each source. "
+        "If the passages don't contain the answer, say you don't know."
+    ),
+    tools=[policy_retriever],
+)</code></pre></div>
+</div>
+
+<div class="subpanel" id="rg-search">
+<div class="codebox" data-lang="python"><pre><code>from google.adk import Agent
+from google.adk.tools import VertexAiSearchTool
+
+DATASTORE = "projects/P/locations/global/collections/default_collection/dataStores/DS_ID"
+
+search_agent = Agent(
+    name="kb_search",
+    model="gemini-flash-latest",
+    instruction="Answer from the company knowledge base. Cite document titles.",
+    tools=[VertexAiSearchTool(data_store_id=DATASTORE)],
+)</code></pre></div>
+<div class="callout tip">Use Vertex AI Search when you want Google-quality ranking, connectors (Drive, websites, BigQuery) and access controls without building a pipeline.</div>
+</div>
+
+<div class="subpanel" id="rg-custom">
+<div class="codebox" data-lang="python"><pre><code># Custom RAG: Gemini embeddings + Chroma, exposed as an ADK tool
+import chromadb
+from google import genai
+from google.genai import types
+from google.adk import Agent
+
+client = genai.Client()                    # uses GOOGLE_API_KEY or Vertex env vars
+db = chromadb.PersistentClient(path="./vec")
+col = db.get_or_create_collection("docs", metadata={"hnsw:space": "cosine"})
+
+def embed(texts: list[str], task: str) -> list[list[float]]:
+    res = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=texts,
+        config=types.EmbedContentConfig(task_type=task, output_dimensionality=768),
+    )
+    return [e.values for e in res.embeddings]
+
+def ingest(chunks: list[dict]):
+    """chunks: [{'id','text','source','page'}]"""
+    col.add(ids=[c["id"] for c in chunks],
+            documents=[c["text"] for c in chunks],
+            metadatas=[{"source": c["source"], "page": c["page"]} for c in chunks],
+            embeddings=embed([c["text"] for c in chunks], "RETRIEVAL_DOCUMENT"))
+
+def search_docs(query: str, top_k: int = 5, source: str = "") -> dict:
+    """Search internal documents for passages relevant to the query.
+
+    Args:
+        query: Natural-language search query.
+        top_k: Number of passages to return (1-10).
+        source: Optional filename to restrict the search to.
+    """
+    where = {"source": source} if source else None
+    r = col.query(query_embeddings=embed([query], "RETRIEVAL_QUERY"),
+                  n_results=max(1, min(top_k, 10)), where=where)
+    hits = [{"text": d, "source": m["source"], "page": m["page"], "distance": round(s, 3)}
+            for d, m, s in zip(r["documents"][0], r["metadatas"][0], r["distances"][0])]
+    return {"status": "success", "passages": hits}
+
+rag_agent = Agent(
+    name="doc_qa",
+    model="gemini-2.5-flash",
+    instruction="Use search_docs before answering. Quote sources as (source p.X). "
+                "If no passage supports an answer, say so.",
+    tools=[search_docs],
+)</code></pre></div>
+<div class="callout warn"><b>Same model, both sides</b>Queries and documents must be embedded with the <b>same model and dimensionality</b>. Use <code>RETRIEVAL_DOCUMENT</code> for chunks and <code>RETRIEVAL_QUERY</code> for queries.</div>
+</div>
+
+<div class="subpanel" id="rg-params">
+<table>
+<tr><th>Knob</th><th>Typical</th><th>Raise it when…</th><th>Lower it when…</th></tr>
+<tr><td><b>chunk_size</b> (tokens)</td><td>300–800 (512 is a good start)</td><td>Answers need wider context (legal clauses, narratives)</td><td>Retrieval is noisy or facts are short (FAQs, specs)</td></tr>
+<tr><td><b>chunk_overlap</b></td><td>10–20% of chunk size</td><td>Sentences get split across chunks</td><td>Index size or cost matters</td></tr>
+<tr><td><b>top_k</b> (<code>similarity_top_k</code>)</td><td>3–10</td><td>Recall is low (the answer is missed)</td><td>Hallucinations from irrelevant context, or high cost</td></tr>
+<tr><td><b>distance threshold</b></td><td>0.5–0.7 (cosine distance)</td><td>Too many “no result” answers</td><td>Irrelevant passages slip through</td></tr>
+<tr><td><b>embedding dims</b></td><td>768 (good), 1536, 3072 (max)</td><td>Quality is critical</td><td>Storage or latency matters</td></tr>
+<tr><td><b>re-ranker</b></td><td>Retrieve 20–50, re-rank to 5</td><td>Precision matters</td><td>Latency budget is tight</td></tr>
+<tr><td><b>temperature</b> (answerer)</td><td>0.1–0.3</td><td>—</td><td>Always keep it low for grounded QA</td></tr>
+</table>
+<h4>Chunking strategies</h4>
+<table>
+<tr><th>Strategy</th><th>Good for</th></tr>
+<tr><td>Fixed-size + overlap</td><td>A generic baseline</td></tr>
+<tr><td>Recursive (paragraph → sentence)</td><td>Prose documents and reports</td></tr>
+<tr><td>Structure-aware (headings, sections, tables)</td><td>Policies, 10-Ks, credit memos</td></tr>
+<tr><td>Semantic (split on topic shifts)</td><td>Long, mixed-topic documents</td></tr>
+<tr><td>Parent-child (embed small, return the parent)</td><td>Precise matching with rich context</td></tr>
+</table>
+<div class="tool">
+<h4>🧮 Interactive: chunk & cost estimator</h4>
+<div class="row">
+<label>Total corpus pages<input type="number" id="cPages" value="2000"></label>
+<label>Tokens per page<input type="number" id="cTpp" value="500"></label>
+<label>Chunk size (tokens)<input type="number" id="cSize" value="512"></label>
+<label>Overlap (tokens)<input type="number" id="cOv" value="100"></label>
+<label>Embedding dims<select id="cDim"><option>768</option><option>1536</option><option>3072</option></select></label>
+<label>top_k at query time<input type="number" id="cK" value="5"></label>
+</div>
+<button class="btn" onclick="chunkCalc()">Estimate</button>
+<div class="out" id="cOut"></div>
+</div>
+</div>
+
+<div class="subpanel" id="rg-adv">
+<div class="grid">
+<div class="card"><h4>Agentic RAG</h4>The agent decides <i>whether</i> and <i>what</i> to search, can reformulate the query and search again. That's the default with tool-based retrieval.</div>
+<div class="card"><h4>Query rewriting</h4>A small Flash node rewrites the question (expands acronyms, adds synonyms) before retrieval.</div>
+<div class="card"><h4>Hybrid search</h4>Combine BM25 keyword search with vectors. Great for IDs, tickers and codes that embeddings blur.</div>
+<div class="card"><h4>Metadata filters</h4>Filter by date, department or permission before the vector search. This is how you enforce row-level security.</div>
+<div class="card"><h4>Self-check / CRAG</h4>A grader node scores retrieved passages and re-searches if they're weak.</div>
+<div class="card"><h4>Multi-source fan-out</h4>Parallel retrievers (policy, filings, web) → JoinNode → synthesizer.</div>
+</div>
+<div class="codebox" data-lang="python"><pre><code># Graph-based corrective RAG: rewrite → retrieve → grade → (answer | re-search)
+from google.adk import Agent, Event, Workflow, Context
+
+rewriter = Agent(name="rewriter", model="gemini-flash-latest", output_key="search_query",
+                 instruction="Rewrite the user question as an optimal search query. Output only the query.")
+
+def retrieve(node_input: str, ctx: Context):
+    hits = search_docs(ctx.state.get("search_query", node_input), top_k=6)["passages"]
+    return Event(output=hits, state={"passages": hits})
+
+def grade(node_input, ctx: Context):
+    tries = ctx.state.get("tries", 0)
+    good = [p for p in node_input if p["distance"] &lt; 0.45]
+    if good or tries &gt;= 2:
+        return Event(route="ANSWER", output=good or node_input)
+    return Event(route="RETRY", state={"tries": tries + 1})
+
+answerer = Agent(name="answerer", model="gemini-2.5-flash",
+                 instruction="Answer the question using ONLY these passages: {passages}. Cite sources.")
+
+root_agent = Workflow(name="crag", edges=[
+    ("START", rewriter, retrieve, grade),
+    (grade, {"ANSWER": answerer, "RETRY": rewriter}),
+])</code></pre></div>
+<h4>Evaluating RAG</h4>
+<ul>
+<li><b>Retrieval:</b> recall@k and MRR on a labelled question → expected-chunk set.</li>
+<li><b>Generation:</b> ADK <code>hallucinations_v1</code> (groundedness), <code>final_response_match_v2</code>, and rubric metrics for “cites a source” or “says I don't know when appropriate”.</li>
+<li>Track <b>tokens per answer</b> with <code>token_usage_v1</code> as you tune top_k.</li>
+</ul>
+</div>
+</section>
+
+<!-- ===================== EMBEDDINGS ===================== -->
+<section class="tab" id="embed" data-title="8. Embeddings" data-group="Knowledge & data">
+<h2>Embeddings</h2>
+<p class="lead">An embedding maps text to a vector so that <b>similar meaning means nearby vectors</b>. Embeddings power RAG, semantic search, clustering, dedup, classification and memory.</p>
+
+<h3>Google embedding models</h3>
+<table>
+<tr><th>Model</th><th>Dims</th><th>Max input</th><th>Notes</th></tr>
+<tr><td><code>gemini-embedding-001</code></td><td>3072 default; truncatable (768 / 1536 recommended)</td><td>2,048 tokens</td><td>State of the art across English, multilingual and code. Unifies the older specialised models. On Vertex it takes one input per request.</td></tr>
+<tr><td><code>text-embedding-005</code></td><td>up to 768</td><td>2,048</td><td>Older; English and code</td></tr>
+<tr><td><code>text-multilingual-embedding-002</code></td><td>up to 768</td><td>2,048</td><td>Older; multilingual</td></tr>
+</table>
+
+<h3>task_type: tell the model how the vector will be used</h3>
+<table>
+<tr><th>task_type</th><th>Use for</th><th>Example</th></tr>
+<tr><td><code>RETRIEVAL_DOCUMENT</code></td><td>Chunks you index (an optional <code>title</code> helps)</td><td>Policy paragraphs</td></tr>
+<tr><td><code>RETRIEVAL_QUERY</code></td><td>User search queries (the default on Vertex if unset)</td><td>“What is the DSCR limit?”</td></tr>
+<tr><td><code>SEMANTIC_SIMILARITY</code></td><td>Compare two texts symmetrically</td><td>Duplicate ticket detection</td></tr>
+<tr><td><code>CLASSIFICATION</code></td><td>Features for a classifier</td><td>Complaint category model</td></tr>
+<tr><td><code>CLUSTERING</code></td><td>Grouping or topic discovery</td><td>Customer feedback themes</td></tr>
+<tr><td><code>QUESTION_ANSWERING</code></td><td>Queries in a QA system</td><td>FAQ bots</td></tr>
+<tr><td><code>FACT_VERIFICATION</code></td><td>Find evidence for claims</td><td>Claim checking</td></tr>
+<tr><td><code>CODE_RETRIEVAL_QUERY</code></td><td>Natural-language queries over code</td><td>“function that parses dates”</td></tr>
+</table>
+
+<div class="codebox" data-lang="python"><pre><code>from google import genai
+from google.genai import types
+import numpy as np
+
+client = genai.Client()
+
+def embed(texts, task="RETRIEVAL_DOCUMENT", dims=768):
+    r = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=texts,
+        config=types.EmbedContentConfig(task_type=task, output_dimensionality=dims),
+    )
+    v = np.array([e.values for e in r.embeddings], dtype=np.float32)
+    # Normalise when you truncate below 3072 → cosine == dot product
+    return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+docs = embed(["Deposit outflows rose 4% QoQ.", "The cafeteria opens at 8am."])
+q = embed(["Why are deposits leaving?"], task="RETRIEVAL_QUERY")
+print(docs @ q.T)    # cosine similarities</code></pre></div>
+
+<h3>Parameters & choices</h3>
+<table>
+<tr><th>Decision</th><th>Options</th><th>Guidance</th></tr>
+<tr><td>Dimensionality</td><td>768 / 1536 / 3072</td><td>768 gives about 4× less storage with only a small quality loss (Matryoshka-style truncation). Start at 768 and measure recall.</td></tr>
+<tr><td>Similarity metric</td><td>cosine, dot, L2</td><td>Cosine on normalised vectors is the safe default.</td></tr>
+<tr><td>Normalisation</td><td>yes / no</td><td><b>Yes</b> whenever you truncate dims.</td></tr>
+<tr><td>Index type</td><td>Flat (exact), HNSW, IVF, ScaNN</td><td>Flat under 100k vectors; HNSW or ScaNN above that.</td></tr>
+<tr><td>Batching</td><td>Many texts per call (Gemini API) / 1 per request (Vertex, gemini-embedding-001)</td><td>Batch and rate-limit ingestion; cache embeddings by content hash.</td></tr>
+<tr><td>Re-embedding</td><td>When the model changes</td><td>Never mix vectors from different models in one index.</td></tr>
+</table>
+
+<div class="tool">
+<h4>🔬 Interactive: similarity intuition (toy bag-of-words vectors)</h4>
+<p style="font-size:13px;color:var(--muted);margin:0">This demo runs in your browser with simple word-count vectors, so you can see how cosine similarity behaves. Real embeddings also capture <i>meaning</i> (synonyms and paraphrases) that word counts miss.</p>
+<label>Query<input type="text" id="eQ" value="why are customers withdrawing deposits"></label>
+<label>Documents (one per line)<textarea id="eD" rows="5">customers withdrawing deposits due to higher rates elsewhere
+deposit attrition increased among retail customers
+the cafeteria menu changes on fridays
+interest rate sensitivity drives deposit outflows</textarea></label>
+<button class="btn" onclick="simDemo()">Rank documents</button>
+<div class="out" id="eOut"></div>
+</div>
+
+<div class="tool">
+<h4>💾 Interactive: vector storage calculator</h4>
+<div class="row">
+<label>Number of chunks<input type="number" id="sN" value="1000000"></label>
+<label>Dimensions<select id="sD"><option>768</option><option>1536</option><option>3072</option></select></label>
+<label>Precision<select id="sP"><option value="4">float32 (4 B)</option><option value="2">float16 (2 B)</option><option value="1">int8 (1 B)</option></select></label>
+</div>
+<button class="btn" onclick="storeCalc()">Calculate</button>
+<div class="out" id="sOut"></div>
+</div>
+
+<h3>Common embedding problems</h3>
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>Similarity scores all ≈ 0.7–0.9</td><td>Normal for dense models; anisotropy</td><td>Rank by relative score; calibrate thresholds on labelled pairs</td></tr>
+<tr><td>Exact IDs or tickers not found</td><td>Embeddings blur rare tokens</td><td>Hybrid search (BM25 + vector), metadata filters</td></tr>
+<tr><td>Recall dropped after a change</td><td>Mixed models or dims, missing normalisation</td><td>Re-embed the whole corpus; assert dims at ingestion</td></tr>
+<tr><td>Long docs retrieve poorly</td><td>Chunks over the 2,048-token limit get truncated</td><td>Smaller chunks, structure-aware splitting</td></tr>
+<tr><td>Ingestion too slow or 429s</td><td>Rate limits</td><td>Batch, add exponential back-off, cache by hash</td></tr>
+</table>
+</section>
+<!-- ===================== CALLBACKS ===================== -->
+<section class="tab" id="callbacks" data-title="9. Callbacks, Plugins & Guardrails" data-group="Production">
+<h2>Callbacks, plugins & guardrails</h2>
+<p class="lead">Callbacks hook into a single agent. <b>Plugins</b> apply the same hooks <b>globally</b> across every agent, tool and model call in an <code>App</code>. A hook that <b>returns a value</b> short-circuits the step; returning <code>None</code> lets it continue.</p>
+
+<table>
+<tr><th>Callback</th><th>Signature</th><th>Return to override</th><th>Typical use</th></tr>
+<tr><td><code>before_agent_callback</code></td><td><code>(callback_context)</code></td><td><code>types.Content</code> skips the agent</td><td>Auth checks, feature flags, setting up state</td></tr>
+<tr><td><code>after_agent_callback</code></td><td><code>(callback_context)</code></td><td><code>types.Content</code> replaces the output</td><td>Save to memory, post-processing</td></tr>
+<tr><td><code>before_model_callback</code></td><td><code>(callback_context, llm_request)</code></td><td><code>LlmResponse</code> skips the LLM call</td><td>Input guardrails, PII redaction, caching, prompt injection checks</td></tr>
+<tr><td><code>after_model_callback</code></td><td><code>(callback_context, llm_response)</code></td><td><code>LlmResponse</code> replaces the reply</td><td>Output filtering, formatting</td></tr>
+<tr><td><code>before_tool_callback</code></td><td><code>(tool, args, tool_context)</code></td><td><code>dict</code> skips the tool</td><td>Policy (limits, allow-lists), arg validation, mocking in tests</td></tr>
+<tr><td><code>after_tool_callback</code></td><td><code>(tool, args, tool_context, tool_response)</code></td><td><code>dict</code> replaces the result</td><td>Redacting sensitive fields, normalising</td></tr>
+</table>
+
+<div class="codebox" data-lang="python"><pre><code>import re
+from google.adk import Agent
+from google.adk.models import LlmResponse
+from google.genai import types
+
+SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
+
+def block_pii(callback_context, llm_request):
+    """Input guardrail: refuse if the latest user message contains an SSN."""
+    last = llm_request.contents[-1] if llm_request.contents else None
+    text = " ".join(p.text or "" for p in (last.parts if last else []))
+    if SSN.search(text):
+        return LlmResponse(content=types.Content(role="model", parts=[types.Part(
+            text="Please don't share Social Security numbers here.")]))
+    return None   # continue to the model
+
+def limit_transfers(tool, args, tool_context):
+    """Tool policy: cap transfers at $10k unless the user is verified."""
+    if tool.name == "transfer_funds" and args.get("amount", 0) &gt; 10_000 \
+            and not tool_context.state.get("user:verified"):
+        return {"status": "error", "error_message": "Amount exceeds unverified limit."}
+    return None
+
+agent = Agent(
+    name="bank_assistant",
+    model="gemini-flash-latest",
+    tools=[transfer_funds],
+    before_model_callback=block_pii,
+    before_tool_callback=limit_transfers,
+)</code></pre></div>
+
+<h3>Plugins & the App container</h3>
+<div class="codebox" data-lang="python"><pre><code>from google.adk.apps import App
+from google.adk.plugins.base_plugin import BasePlugin
+
+class CountingPlugin(BasePlugin):
+    def __init__(self):
+        super().__init__(name="counter")
+        self.llm_calls = 0
+
+    async def before_model_callback(self, *, callback_context, llm_request):
+        self.llm_calls += 1
+        return None
+
+    async def on_tool_error_callback(self, *, tool, tool_args, tool_context, error):
+        return {"status": "error", "error_message": f"{tool.name} failed: {error}"}
+
+app = App(
+    name="bank_app",
+    root_agent=agent,
+    plugins=[CountingPlugin()],    # + LoggingPlugin, GlobalInstructionPlugin, BigQueryAgentAnalyticsPlugin…
+)
+# Runner(app=app, session_service=...)   — plugins apply to every agent in the tree</code></pre></div>
+<table>
+<tr><th>Built-in plugin</th><th>Purpose</th></tr>
+<tr><td><code>LoggingPlugin</code></td><td>Logs every callback stage (dev debugging)</td></tr>
+<tr><td><code>GlobalInstructionPlugin</code></td><td>Rules applied to all agents (tone, compliance)</td></tr>
+<tr><td><code>ReflectAndRetryToolPlugin</code></td><td>Lets the model reflect on tool errors and retry</td></tr>
+<tr><td><code>BigQueryAgentAnalyticsPlugin</code></td><td>Streams events to BigQuery for analytics (<code>pip install google-adk[bigquery-analytics]</code> since 2.7)</td></tr>
+<tr><td><code>SaveFilesAsArtifactsPlugin</code></td><td>Saves uploaded files as artifacts automatically</td></tr>
+</table>
+<div class="callout tip"><b>Callback or plugin?</b>Use a callback for logic specific to one agent. Use a plugin for anything cross-cutting: security policy, logging, metrics, global guardrails. Plugin hooks run <b>before</b> agent-level callbacks.</div>
+
+<h3>Guardrail layers (defense in depth)</h3>
+<ol>
+<li><b>Model safety settings</b> (<code>safety_settings</code>)</li>
+<li><b>Input checks</b> in <code>before_model_callback</code>: PII, prompt injection, topic allow-list</li>
+<li><b>Tool policy</b> in <code>before_tool_callback</code>: limits, allow-lists, auth</li>
+<li><b>Human confirmation</b> for irreversible actions (<code>require_confirmation</code> / <code>RequestInput</code>)</li>
+<li><b>Output checks</b> in <code>after_model_callback</code>: leakage, formatting, disclaimers</li>
+<li><b>Deterministic workflow</b> edges for regulated steps, so the LLM can't skip them</li>
+<li><b>Evaluation</b> with <code>safety_v1</code> plus red-team evalsets in CI</li>
+</ol>
+</section>
+
+<!-- ===================== TRACING ===================== -->
+<section class="tab" id="tracing" data-title="10. Tracing & Observability" data-group="Production">
+<h2>Tracing & observability</h2>
+<p class="lead">ADK has built-in <b>OpenTelemetry</b> instrumentation that follows the GenAI semantic conventions. You see spans for workflow and agent invocations, LLM calls and tool executions, including token usage (<code>gen_ai.usage.*</code>).</p>
+
+<div class="subtabs" data-group="tr"><button class="active" data-sub="tr-local">Local (adk web)</button><button data-sub="tr-cloud">Cloud Trace</button><button data-sub="tr-otlp">OTLP / 3rd party</button><button data-sub="tr-bq">BigQuery analytics</button><button data-sub="tr-read">Reading traces</button></div>
+
+<div class="subpanel active" id="tr-local">
+<ol>
+<li>Run <code>adk web path/to/agents</code> and chat with your agent.</li>
+<li>Open the <b>Trace</b> tab. Each message has <b>Event</b>, <b>Request</b>, <b>Response</b> and <b>Graph</b> views.</li>
+<li>For workflows, the <b>Graph</b> view shows the compiled graph and which nodes ran; the timeline shows parallel branches and state deltas.</li>
+<li>Click any event to see the exact prompt sent to the model, tool args and results, and state changes.</li>
+</ol>
+<div class="codebox" data-lang="bash"><pre><code>adk web --log_level DEBUG path/to/agents      # verbose logs in the terminal
+adk web --session_service_uri=sqlite:///s.db path/to/agents   # keep sessions between restarts</code></pre></div>
+</div>
+
+<div class="subpanel" id="tr-cloud">
+<div class="codebox" data-lang="bash"><pre><code># Local dev UI → Google Cloud Trace (+ logs/metrics)
+adk web --otel_to_cloud path/to/agents
+
+# Deployments
+adk deploy cloud_run   --project=$P --region=$R --trace_to_cloud path/to/agent
+adk deploy agent_engine --project=$P --region=$R --trace_to_cloud path/to/agent</code></pre></div>
+<div class="codebox" data-lang="python"><pre><code># Programmatic: Agent Engine template
+from vertexai.agent_engines import AdkApp   # (also exposed as google.adk.apps.AdkApp in some versions)
+
+adk_app = AdkApp(agent=root_agent, enable_tracing=True)</code></pre></div>
+<div class="callout warn"><b>Privacy</b>Traces can include prompts and responses. For regulated data, configure the instrumentation to avoid attaching PII to span attributes, restrict IAM on the trace project, and set retention policies.</div>
+</div>
+
+<div class="subpanel" id="tr-otlp">
+<div class="codebox" data-lang="bash"><pre><code># Standard OTel env vars → any OTLP backend (Jaeger, Grafana Tempo, Honeycomb, Datadog…)
+export OTEL_SERVICE_NAME=credit-memo-agent
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+adk web path/to/agents
+
+# Quick local Jaeger:
+docker run -d -p 16686:16686 -p 4318:4318 jaegertracing/all-in-one</code></pre></div>
+<div class="codebox" data-lang="python"><pre><code># Programmatic OTLP setup (see google.adk.telemetry)
+import os
+from google.adk.telemetry.setup import maybe_set_otel_providers
+os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = "http://localhost:4318"
+maybe_set_otel_providers()
+
+# Programmatic GCP exporters
+from google.adk.telemetry.google_cloud import get_gcp_exporters</code></pre></div>
+<table>
+<tr><th>Integration</th><th>Strength</th></tr>
+<tr><td>Arize Phoenix / Arize AX</td><td>LLM-focused tracing and evals, open source (Phoenix)</td></tr>
+<tr><td>MLflow Tracing</td><td>Fits existing MLflow and Databricks stacks</td></tr>
+<tr><td>Weights & Biases Weave</td><td>Experiment tracking with traces</td></tr>
+<tr><td>AgentOps, Langfuse, Datadog, Galileo, Freeplay, LangWatch…</td><td>Dashboards, cost tracking, alerting (see adk.dev/integrations)</td></tr>
+</table>
+<div class="callout warn"><b>Version note</b>Per the ADK changelog, 2.13 switched the default telemetry schema to OpenTelemetry GenAI semconv v2: the <code>call_llm</code> span was removed and <code>invoke_workflow</code> replaced <code>invocation</code>. Update dashboards and queries that filter on span names when you upgrade.</div>
+</div>
+
+<div class="subpanel" id="tr-bq">
+<div class="codebox" data-lang="python"><pre><code># pip install "google-adk[bigquery-analytics]"
+from google.adk.apps import App
+from google.adk.plugins.bigquery_agent_analytics_plugin import BigQueryAgentAnalyticsPlugin
+
+app = App(
+    name="credit_app",
+    root_agent=root_agent,
+    plugins=[BigQueryAgentAnalyticsPlugin(project_id="my-proj", dataset_id="agent_logs")],
+)</code></pre></div>
+<div class="codebox" data-lang="sql"><pre><code>-- Example analysis: tool error rate by tool, last 7 days (column names depend on plugin schema)
+SELECT JSON_VALUE(content, '$.tool_name') AS tool,
+       COUNTIF(event_type = 'TOOL_ERROR') / COUNT(*) AS error_rate
+FROM `my-proj.agent_logs.agent_events`
+WHERE timestamp &gt; TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+GROUP BY tool ORDER BY error_rate DESC;</code></pre></div>
+</div>
+
+<div class="subpanel" id="tr-read">
+<h4>What to look for in a trace</h4>
+<table>
+<tr><th>Symptom</th><th>Look at</th></tr>
+<tr><td>Slow responses</td><td>The longest span: an LLM call (try a smaller model or less thinking) or a tool (I/O). Check for serial tool calls that could run in parallel.</td></tr>
+<tr><td>Wrong tool chosen</td><td>The LLM request span: which tool declarations and descriptions the model saw</td></tr>
+<tr><td>High cost</td><td><code>gen_ai.usage.input_tokens</code>: history bloat (use compaction or <code>include_contents="none"</code>), large tool outputs</td></tr>
+<tr><td>Loops</td><td>Repeated node or agent spans: check router conditions and bounds</td></tr>
+<tr><td>Flaky failures</td><td>Retry attempts on node spans, exception events</td></tr>
+</table>
+<h4>Key metrics to dashboard</h4>
+<ul><li>p50/p95 latency per invocation and per node</li><li>Tokens per invocation (input, output, thinking)</li><li>Tool error rate and retry rate</li><li>HITL pause duration</li><li>Eval pass rate over time (from CI)</li></ul>
+</div>
+</section>
+
+<!-- ===================== EVALUATION ===================== -->
+<section class="tab" id="eval" data-title="11. Evaluation" data-group="Production">
+<h2>Evaluation</h2>
+<p class="lead">LLM agents are non-deterministic, so you evaluate both the <b>trajectory</b> (which tools were called, in what order, with what arguments) and the <b>final response</b>. ADK ships an evaluation framework with a CLI, pytest integration and a UI.</p>
+
+<div class="subtabs" data-group="ev"><button class="active" data-sub="ev-files">Test files & evalsets</button><button data-sub="ev-run">Running evals</button><button data-sub="ev-crit">Criteria (metrics)</button><button data-sub="ev-sim">User simulation</button><button data-sub="ev-bp">Strategy</button></div>
+
+<div class="subpanel active" id="ev-files">
+<table>
+<tr><th></th><th>Test file (<code>*.test.json</code>)</th><th>Evalset (<code>*.evalset.json</code>)</th></tr>
+<tr><td>Scope</td><td>One session (may be multi-turn)</td><td>Many evals, each its own session</td></tr>
+<tr><td>Best for</td><td>Unit-style tests during dev, fast</td><td>Integration tests of long, multi-turn conversations</td></tr>
+<tr><td>Created by</td><td>Hand / code</td><td>The ADK web UI (“Add current session”) or by hand</td></tr>
+</table>
+<div class="codebox" data-lang="json"><pre><code>{
+  "eval_set_id": "weather_basic",
+  "name": "Weather agent basics",
+  "eval_cases": [
+    {
+      "eval_id": "paris_weather",
+      "conversation": [
+        {
+          "invocation_id": "inv-1",
+          "user_content": { "role": "user", "parts": [{ "text": "What's the weather in Paris?" }] },
+          "final_response": { "role": "model", "parts": [{ "text": "It's sunny and 22°C in Paris." }] },
+          "intermediate_data": {
+            "tool_uses": [ { "name": "get_weather", "args": { "city": "Paris" } } ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": { "app_name": "weather_agent", "user_id": "test_user", "state": {} }
+    }
+  ]
+}</code></pre></div>
+<div class="codebox" data-lang="json"><pre><code>// tests/test_config.json  (remove this comment line to make it valid JSON)
+{
+  "criteria": {
+    "tool_trajectory_avg_score": 1.0,
+    "response_match_score": 0.8
+  }
+}</code></pre></div>
+</div>
+
+<div class="subpanel" id="ev-run">
+<div class="codebox" data-lang="bash"><pre><code># CLI
+adk eval my_agent tests/weather_basic.evalset.json \
+    --config_file_path=tests/test_config.json --print_detailed_results
+
+# Run only specific cases:  file.evalset.json:case1,case2
+adk eval my_agent tests/weather_basic.evalset.json:paris_weather</code></pre></div>
+<div class="codebox" data-lang="python"><pre><code># pytest (CI friendly)
+import pytest
+from google.adk.evaluation.agent_evaluator import AgentEvaluator
+
+@pytest.mark.asyncio
+async def test_weather_agent():
+    await AgentEvaluator.evaluate(
+        agent_module="my_agent",
+        eval_dataset_file_path_or_dir="tests/",   # folder: picks up *.test.json + test_config.json
+    )
+# run: pytest tests/ -q</code></pre></div>
+<ol><li><code>adk web .</code> → chat → <b>Eval</b> tab → create an eval set → <b>Add current session</b></li>
+<li>Edit expected responses, select cases → <b>Run Evaluation</b> → set thresholds with the sliders → <b>Start</b></li>
+<li>Hover over a <b>Fail</b> to compare actual vs expected output and scores</li></ol>
+<div class="callout"><b>Regression baselines</b><code>adk conformance record</code> and <code>adk conformance test</code> replay recorded LLM requests, responses and tool calls, to catch behaviour drift after refactors.</div>
+<div class="callout tip"><b>Migrating old eval files</b>Use <code>AgentEvaluator.migrate_eval_data_to_new_schema</code> for hand-written files that predate the Pydantic schema.</div>
+</div>
+
+<div class="subpanel" id="ev-crit">
+<table>
+<tr><th>Criterion</th><th>Measures</th><th>Type</th><th>Default threshold</th><th>Use when</th></tr>
+<tr><td><code>tool_trajectory_avg_score</code></td><td>Exact match of the tool-call trajectory</td><td>Deterministic</td><td>1.0</td><td>CI regression; tool order and args matter</td></tr>
+<tr><td><code>response_match_score</code></td><td>ROUGE-1 overlap with the reference answer</td><td>Deterministic</td><td>0.8</td><td>Quick smoke tests; short factual answers</td></tr>
+<tr><td><code>final_response_match_v2</code></td><td>LLM-judged semantic equivalence</td><td>LLM judge</td><td>—</td><td>Paraphrases are fine</td></tr>
+<tr><td><code>rubric_based_final_response_quality_v1</code></td><td>Response quality vs your rubrics</td><td>LLM judge</td><td>—</td><td>No single right answer; tone and completeness</td></tr>
+<tr><td><code>rubric_based_tool_use_quality_v1</code></td><td>Tool usage vs rubrics</td><td>LLM judge</td><td>—</td><td>“Must check balance before transfer”</td></tr>
+<tr><td><code>rubric_based_multi_turn_trajectory_quality_v1</code></td><td>Multi-turn trajectory vs rubrics</td><td>LLM judge</td><td>—</td><td>Complex conversations</td></tr>
+<tr><td><code>hallucinations_v1</code></td><td>Groundedness in the context</td><td>LLM judge</td><td>—</td><td><b>RAG</b>, compliance answers</td></tr>
+<tr><td><code>safety_v1</code></td><td>Safety and harmlessness</td><td>LLM judge</td><td>—</td><td>Consumer-facing agents, red-teaming</td></tr>
+<tr><td><code>multi_turn_task_success_v1</code></td><td>Did the conversation achieve its goal?</td><td>LLM judge</td><td>—</td><td>With user simulation</td></tr>
+<tr><td><code>multi_turn_trajectory_quality_v1</code></td><td>Overall quality of the conversation's steps</td><td>LLM judge</td><td>—</td><td>With user simulation</td></tr>
+<tr><td><code>multi_turn_tool_use_quality_v1</code></td><td>Tool-call quality across turns</td><td>LLM judge</td><td>—</td><td>With user simulation</td></tr>
+<tr><td><code>per_turn_user_simulator_quality_v1</code></td><td>Is the simulated user realistic?</td><td>LLM judge</td><td>—</td><td>Validating the simulator</td></tr>
+</table>
+<p><b>Efficiency metrics</b> (always reported, never pass/fail): <code>tool_call_count_v1</code>, <code>inference_call_count_v1</code>, <code>token_usage_v1</code>, <code>invocation_duration_v1</code>.</p>
+<div class="callout"><b>Defaults</b>With no criteria configured, ADK applies <code>tool_trajectory_avg_score=1.0</code> and <code>response_match_score=0.8</code>. LLM-judged criteria need <code>GOOGLE_API_KEY</code> or Vertex credentials.</div>
+<div class="tool">
+<h4>🎯 Interactive: pick evaluation criteria</h4>
+<div class="row">
+<label><input type="checkbox" class="evc" value="ci"> Fast CI regression</label>
+<label><input type="checkbox" class="evc" value="rag"> RAG / grounded answers</label>
+<label><input type="checkbox" class="evc" value="free"> Free-form answers (paraphrase OK)</label>
+<label><input type="checkbox" class="evc" value="safety"> Public / consumer-facing</label>
+<label><input type="checkbox" class="evc" value="multi"> Multi-turn, unpredictable users</label>
+<label><input type="checkbox" class="evc" value="policy"> Must follow business rules for tools</label>
+</div>
+<button class="btn" onclick="evalPick()">Build test_config.json</button>
+<div class="codebox" data-lang="json"><pre><code id="evOut">{ }</code></pre></div>
+</div>
+</div>
+
+<div class="subpanel" id="ev-sim">
+<p>Instead of fixed user turns, an evalset can define a <b>conversation scenario</b>. An LLM plays the user and generates turns dynamically. This suits agents that might ask for information in a different order each run.</p>
+<div class="callout warn"><code>tool_trajectory_avg_score</code>, <code>response_match_score</code> and <code>final_response_match_v2</code> <b>can't</b> be used with user simulation, because they need fixed expectations. Use the <code>multi_turn_*</code> and rubric metrics instead.</div>
+</div>
+
+<div class="subpanel" id="ev-bp">
+<table>
+<tr><th>Layer</th><th>What</th><th>When it runs</th></tr>
+<tr><td>Unit</td><td>Tools and function nodes with plain pytest (no LLM)</td><td>Every commit</td></tr>
+<tr><td>Agent smoke</td><td><code>*.test.json</code> with trajectory + ROUGE</td><td>Every PR</td></tr>
+<tr><td>Quality</td><td>Evalsets with LLM-judge and rubric metrics, about 50–200 cases</td><td>Nightly and pre-release</td></tr>
+<tr><td>Safety / red team</td><td><code>safety_v1</code> plus adversarial prompts (injection, PII, jailbreaks)</td><td>Pre-release</td></tr>
+<tr><td>Simulation</td><td>User-simulated multi-turn scenarios</td><td>Pre-release</td></tr>
+<tr><td>Online</td><td>Traces, BigQuery analytics, user feedback, sampled human review</td><td>Continuously</td></tr>
+</table>
+<ul>
+<li>Build evalsets from <b>real traffic</b> (anonymised) plus edge cases you know about.</li>
+<li>Pin model versions and set <code>seed</code>/temperature 0 for eval stability. Run each case several times to measure variance.</li>
+<li>Track efficiency metrics alongside quality, since a fix that doubles tokens is a regression too.</li>
+<li>Use a <b>different</b> model as judge than the one under test when possible.</li>
+</ul>
+</div>
+</section>
+
+<!-- ===================== DEPLOY ===================== -->
+<section class="tab" id="deploy" data-title="12. Deployment" data-group="Production">
+<h2>Deployment</h2>
+<table>
+<tr><th>Target</th><th>Command</th><th>Good for</th><th>Notes</th></tr>
+<tr><td><b>Vertex AI Agent Engine</b> (Agent Runtime)</td><td><code>adk deploy agent_engine --project P --region R [--trace_to_cloud] path</code></td><td>Fully managed: sessions, Memory Bank, scaling</td><td>Least ops; GCP only</td></tr>
+<tr><td><b>Cloud Run</b></td><td><code>adk deploy cloud_run --project P --region R --service_name S [--with_ui] [--trace_to_cloud] path</code></td><td>Containers, custom FastAPI, VPC</td><td>Add Cloud SQL for <code>DatabaseSessionService</code></td></tr>
+<tr><td><b>GKE</b></td><td><code>adk deploy gke ...</code></td><td>Enterprise Kubernetes, GPUs, existing clusters</td><td>Most control, most ops</td></tr>
+<tr><td><b>Anywhere</b></td><td><code>adk api_server</code> or <code>get_fast_api_app(...)</code></td><td>On-prem, other clouds</td><td>You own persistence and scaling</td></tr>
+</table>
+<div class="codebox" data-lang="python"><pre><code># Custom FastAPI server (e.g. behind your own auth)
+import os, uvicorn
+from google.adk.cli.fast_api import get_fast_api_app
+
+app = get_fast_api_app(
+    agents_dir=os.path.dirname(os.path.abspath(__file__)),
+    session_service_uri="postgresql+asyncpg://user:pw@host/db",
+    allow_origins=["https://my-frontend.example.com"],
+    web=False,                   # True to serve the dev UI
+)
+
+@app.get("/healthz")
+def health(): return {"ok": True}
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))</code></pre></div>
+<h3>Production checklist</h3>
+<div class="grid">
+<div class="card"><h4>Reliability</h4>☐ Pinned model versions<br>☐ <code>RetryConfig</code> on flaky nodes<br>☐ Timeouts with async I/O<br>☐ Persistent sessions<br>☐ Idempotent tools</div>
+<div class="card"><h4>Security</h4>☐ Secrets in Secret Manager<br>☐ Least-privilege service account<br>☐ Tool policy callbacks<br>☐ Confirmation for irreversible actions<br>☐ No PII in traces</div>
+<div class="card"><h4>Quality</h4>☐ Evalsets in CI<br>☐ Safety evals<br>☐ Conformance baselines<br>☐ Human review sampling</div>
+<div class="card"><h4>Cost & ops</h4>☐ Token dashboards<br>☐ Flash for workers<br>☐ Context caching / compaction<br>☐ Alerting on error rate and latency<br>☐ Pinned ADK version; CHANGELOG reviewed</div>
+</div>
+</section>
+<!-- ===================== CHEAT SHEET ===================== -->
+<section class="tab" id="cheat" data-title="13. Cheat Sheet" data-group="Reference">
+<h2>Cheat sheet</h2>
+<p class="lead">One page with everything you reach for daily. Print it with <span class="kbd">Ctrl/⌘ + P</span>.</p>
+<div class="cs-grid">
+<div class="card"><h4>CLI</h4><div class="codebox" data-lang="bash"><pre><code>adk create NAME              # scaffold
+adk run DIR                  # terminal chat
+adk web [DIR]                # dev UI :8000
+adk api_server [DIR]         # REST API
+adk eval DIR FILE.evalset.json [--config_file_path=..]
+adk conformance record|test
+adk deploy cloud_run|agent_engine|gke ...
+  --trace_to_cloud  --with_ui
+adk web --otel_to_cloud --session_service_uri=..
+        --memory_service_uri=agentengine://ID</code></pre></div></div>
+
+<div class="card"><h4>Imports (2.x)</h4><div class="codebox" data-lang="python"><pre><code>from google.adk import Agent, Workflow, Event, Context
+from google.adk.workflow import node, JoinNode, RetryConfig, FunctionNode
+from google.adk.events import RequestInput
+from google.adk.runners import Runner, InMemoryRunner
+from google.adk.sessions import InMemorySessionService, DatabaseSessionService
+from google.adk.memory import InMemoryMemoryService, VertexAiMemoryBankService
+from google.adk.tools import google_search, load_memory, FunctionTool, ToolContext
+from google.adk.tools.agent_tool import AgentTool
+from google.adk.apps import App
+from google.genai import types</code></pre></div></div>
+
+<div class="card"><h4>Agent skeleton</h4><div class="codebox" data-lang="python"><pre><code>Agent(
+  name="x", model="gemini-flash-latest",
+  description="...", instruction="... {state_key?}",
+  tools=[...], sub_agents=[...],
+  mode="chat|task|single_turn",      # sub-agents only
+  input_schema=In, output_schema=Out, output_key="k",
+  include_contents="default|none",
+  generate_content_config=types.GenerateContentConfig(
+      temperature=0.2, max_output_tokens=1024),
+  retry_config=RetryConfig(max_attempts=3), timeout=30,
+)</code></pre></div></div>
+
+<div class="card"><h4>Graph patterns</h4><div class="codebox" data-lang="python"><pre><code>("START", a, b, c)                    # sequence
+(router, {"X": x, "Y": y})             # branch
+return Event(route="X")                # in router
+return Event(route=["X","Y"])          # multi-branch
+("START", a, j), ("START", b, j), (j, c)   # fan-out/in
+(check, {"RETRY": a, "DONE": end})     # loop
+Event(output=v, state={...}, message="hi")</code></pre></div></div>
+
+<div class="card"><h4>Dynamic workflow</h4><div class="codebox" data-lang="python"><pre><code>@node(rerun_on_resume=True)
+async def flow(ctx: Context, node_input):
+    r = await ctx.run_node(step, node_input=node_input)
+    rs = await asyncio.gather(*[
+      ctx.run_node(w, node_input=i, use_sub_branch=True)
+      for i in items])
+    return r
+Workflow(name="w", edges=[("START", flow)])</code></pre></div></div>
+
+<div class="card"><h4>State prefixes</h4><table>
+<tr><td><code>key</code></td><td>session</td></tr><tr><td><code>user:key</code></td><td>user, all sessions</td></tr>
+<tr><td><code>app:key</code></td><td>whole app</td></tr><tr><td><code>temp:key</code></td><td>this invocation</td></tr></table>
+<h4>Modes</h4><table>
+<tr><td><code>chat</code></td><td>talks; manual transfer back</td></tr>
+<tr><td><code>task</code></td><td>may clarify; auto-returns</td></tr>
+<tr><td><code>single_turn</code></td><td>no user; auto; parallel OK</td></tr></table></div>
+
+<div class="card"><h4>Callbacks (return value = override)</h4><table>
+<tr><td>before_agent</td><td>Content → skip agent</td></tr>
+<tr><td>before_model</td><td>LlmResponse → skip LLM</td></tr>
+<tr><td>after_model</td><td>LlmResponse → replace</td></tr>
+<tr><td>before_tool</td><td>dict → skip tool</td></tr>
+<tr><td>after_tool</td><td>dict → replace result</td></tr>
+<tr><td>after_agent</td><td>Content → replace output</td></tr></table></div>
+
+<div class="card"><h4>Temperature guide</h4><table>
+<tr><td>0–0.2</td><td>routing, extraction, tools, finance</td></tr>
+<tr><td>0.2–0.5</td><td>RAG answers, Q&amp;A</td></tr>
+<tr><td>0.7–1.2</td><td>creative, brainstorming</td></tr></table>
+<h4>RAG starting point</h4><table>
+<tr><td>chunk</td><td>512 tokens, 10–20% overlap</td></tr>
+<tr><td>top_k</td><td>5 (retrieve 20 → rerank 5)</td></tr>
+<tr><td>embed</td><td>gemini-embedding-001 @ 768, normalised</td></tr>
+<tr><td>task_type</td><td>DOCUMENT for chunks / QUERY for queries</td></tr></table></div>
+
+<div class="card"><h4>Eval criteria quick pick</h4><table>
+<tr><td>CI regression</td><td>tool_trajectory_avg_score, response_match_score</td></tr>
+<tr><td>Paraphrase OK</td><td>final_response_match_v2</td></tr>
+<tr><td>RAG</td><td>hallucinations_v1</td></tr>
+<tr><td>Custom rules</td><td>rubric_based_*_v1</td></tr>
+<tr><td>Safety</td><td>safety_v1</td></tr>
+<tr><td>Simulated users</td><td>multi_turn_*_v1</td></tr></table></div>
+</div>
+</section>
+
+<!-- ===================== TROUBLESHOOTING ===================== -->
+<section class="tab" id="trouble" data-title="14. Problems & Fixes" data-group="Reference">
+<h2>Problems, causes & fixes</h2>
+<p class="lead">Filter by typing in the search box at the top, or expand a category below.</p>
+
+<details open><summary>🔧 Setup & running</summary>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>adk web</code> shows no agents</td><td>Wrong folder, or missing <code>__init__.py</code> / <code>root_agent</code></td><td>Point at the <b>parent</b> folder; <code>__init__.py</code> must <code>from . import agent</code>; <code>agent.py</code> defines <code>root_agent</code></td></tr>
+<tr><td>401 / 403 / “API key not valid”</td><td>Env not loaded, or mixed AI Studio and Vertex settings</td><td>Check <code>.env</code> in the agent dir and <code>GOOGLE_GENAI_USE_VERTEXAI</code>; run <code>gcloud auth application-default login</code></td></tr>
+<tr><td>404 model not found</td><td>Model not available in your region/project, or a typo</td><td>Use <code>us-central1</code> or <code>global</code>; check the model ID; try <code>gemini-flash-latest</code></td></tr>
+<tr><td>429 RESOURCE_EXHAUSTED</td><td>Quota or rate limit</td><td><code>RetryConfig</code> with back-off and jitter; lower concurrency; request quota; use Flash</td></tr>
+<tr><td>Install fails on Python 3.10</td><td>2.x targets 3.11+</td><td>Upgrade Python, or use the documented constraints file</td></tr>
+</table></details>
+
+<details><summary>🔁 Upgrading 1.x → 2.x</summary>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Custom agent logic no longer runs</td><td><code>_run_async_impl</code> is bypassed (BaseAgent is now a BaseNode)</td><td>Move the logic to before/after agent callbacks, or rewrite it as a function node or dynamic workflow</td></tr>
+<tr><td>DB/session errors after upgrade</td><td>New <code>node_info</code> / <code>output</code> event fields</td><td>Migrate rigid schemas; don't share DBs with &lt;1.28 apps</td></tr>
+<tr><td>Events missing or out of order</td><td>Manually appending to <code>session.events</code></td><td>Yield events from nodes</td></tr>
+<tr><td>HITL never pauses</td><td><code>except BaseException</code> swallows <code>NodeInterruptedError</code></td><td>Never catch BaseException; re-raise</td></tr>
+<tr><td>Retries never happen</td><td>A broad <code>except Exception</code> returns an error string</td><td>Let exceptions propagate; scope <code>RetryConfig.exceptions</code></td></tr>
+<tr><td>Dashboards broke after 2.13</td><td>Telemetry semconv v2 span renames</td><td>Update queries: <code>invoke_workflow</code>; no <code>call_llm</code> span</td></tr>
+<tr><td><code>task</code> mode error inside a graph</td><td>Disabled in graph workflows in early 2.0</td><td>Use <code>single_turn</code> nodes, or check whether your version re-enabled it</td></tr>
+</table></details>
+
+<details><summary>🧠 Agent behaviour</summary>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Agent doesn't call the tool</td><td>Vague docstring or instruction; too many tools</td><td>State “ALWAYS call X when…”; improve the docstring; split tools across sub-agents</td></tr>
+<tr><td>Calls the wrong sub-agent</td><td>Overlapping <code>description</code>s</td><td>Make descriptions mutually exclusive with examples; consider a deterministic router node</td></tr>
+<tr><td>Hallucinated tool arguments</td><td>Missing type hints or enums</td><td>Use <code>Literal[...]</code> or enums, validate in the tool, return a helpful error</td></tr>
+<tr><td><code>KeyError</code> on <code>{key}</code> in an instruction</td><td>State key not set yet</td><td>Use <code>{key?}</code>, or initialise state first</td></tr>
+<tr><td>Instruction placeholder shows raw text</td><td>Placeholder reads state, not <code>node_input</code></td><td>Write the value to state via <code>output_key</code> / <code>Event(state=)</code></td></tr>
+<tr><td>Output isn't valid JSON</td><td>No schema, or temperature too high</td><td><code>output_schema=</code> with temperature 0</td></tr>
+<tr><td>Agent keeps control and never returns</td><td>Sub-agent in <code>chat</code> mode</td><td>Use <code>task</code> or <code>single_turn</code>, or instruct it to transfer back</td></tr>
+<tr><td>Responses slow and expensive</td><td>Full history to every worker; high thinking budget</td><td><code>include_contents="none"</code>, compaction, a smaller model, lower thinking budget</td></tr>
+</table></details>
+
+<details><summary>🕸️ Workflows</summary>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>ValueError</code> at build: cycle</td><td>Cycle without a conditional edge</td><td>Add a router with route keys inside the loop</td></tr>
+<tr><td><code>ValueError</code>: multiple terminal outputs</td><td>Parallel branches end separately</td><td>Merge with a <code>JoinNode</code></td></tr>
+<tr><td>Branch silently stops</td><td>Router emitted a key with no edge (wrong case, whitespace)</td><td>Normalise with <code>.strip().upper()</code>; add a default route; log unknown keys</td></tr>
+<tr><td>Infinite loop / runaway cost</td><td>Unbounded back-edge</td><td>Counter in state plus a max; or a dynamic <code>for</code> loop</td></tr>
+<tr><td>JoinNode never fires / downstream error</td><td>A predecessor produced no output</td><td>Ensure every branch returns output; add retry</td></tr>
+<tr><td>“Emitted output twice” runtime error</td><td>Two <code>Event(output=...)</code> in one node</td><td>One output per execution; use state or messages for the rest</td></tr>
+<tr><td>Timeout not enforced</td><td>Blocking sync code</td><td>Use async libraries</td></tr>
+<tr><td>Resume re-runs everything / loses the pause</td><td>In-memory sessions or missing <code>rerun_on_resume</code></td><td>Persistent session service; <code>@node(rerun_on_resume=True)</code> on the orchestrator</td></tr>
+</table></details>
+
+<details><summary>📚 RAG & embeddings</summary>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Answer not found though it's in the docs</td><td>Chunking splits it; low top_k; vocabulary mismatch</td><td>Increase overlap and top_k, query rewriting, hybrid search</td></tr>
+<tr><td>Confident wrong answers</td><td>Irrelevant chunks plus permissive prompt</td><td>Distance threshold, re-ranker, “say I don't know”, <code>hallucinations_v1</code> eval</td></tr>
+<tr><td>Retrieval got worse after an update</td><td>Mixed embedding models or dims</td><td>Re-embed everything; store the model name with each vector</td></tr>
+<tr><td>Users see others' documents</td><td>No permission filtering</td><td>Metadata filters by ACL <b>before</b> the vector search</td></tr>
+<tr><td>Tables and numbers are garbled</td><td>Naive PDF parsing</td><td>Layout-aware parser (Document AI, RAG Engine layout parser); keep tables whole</td></tr>
+</table></details>
+
+<details><summary>📈 Evaluation & tracing</summary>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Eval flaky (passes and fails randomly)</td><td>Non-determinism; ROUGE too strict</td><td>Temperature 0 + seed; <code>final_response_match_v2</code>; run several times</td></tr>
+<tr><td>Trajectory score 0 but the answer is fine</td><td>Different but valid tool order or args</td><td>Use rubric tool-use metrics; relax expected args</td></tr>
+<tr><td>LLM-judge criteria error</td><td>No credentials for the judge</td><td>Set <code>GOOGLE_API_KEY</code> or Vertex env vars</td></tr>
+<tr><td>No traces in Cloud Trace</td><td>Flag missing; API not enabled; IAM</td><td><code>--otel_to_cloud</code> / <code>--trace_to_cloud</code>; enable the Cloud Trace API; grant the agent role</td></tr>
+<tr><td>Eval file rejected</td><td>Old schema / JSON comments</td><td>Remove comments; <code>migrate_eval_data_to_new_schema</code></td></tr>
+</table></details>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="tab" id="quiz" data-title="15. Self-Check Quiz" data-group="Reference">
+<h2>Self-check quiz</h2>
+<p class="lead">Click an answer to see whether it's right and why. Your score updates live.</p>
+<div class="out" id="quizScore">Score: 0 / 0</div>
+<div id="quizBox"></div>
+<button class="btn ghost" onclick="buildQuiz()">↺ Reset quiz</button>
+
+<h3>Practice projects (in increasing difficulty)</h3>
+<ol>
+<li><b>Tool agent:</b> FX-rate lookup with input validation and error dicts. Write a <code>*.test.json</code>.</li>
+<li><b>Coordinator:</b> a banking assistant with <code>balance_checker</code> (single_turn) and <code>dispute_filer</code> (task).</li>
+<li><b>Graph workflow:</b> support-ticket router (LLM classify → code router → 3 handlers) with a <code>RequestInput</code> approval for refunds over $200.</li>
+<li><b>RAG:</b> a policy Q&amp;A over your PDFs with custom chunking, citations, and a <code>hallucinations_v1</code> evalset.</li>
+<li><b>Dynamic workflow:</b> a research agent that fans out over N companies in parallel, retries flaky API calls, and synthesises a memo.</li>
+<li><b>Production:</b> deploy #5 to Cloud Run with Postgres sessions, Cloud Trace, a BigQuery analytics plugin and CI evals.</li>
+</ol>
+</section>
+
+<!-- ===================== RESOURCES ===================== -->
+<section class="tab" id="resources" data-title="16. Resources & Version Notes" data-group="Reference">
+<h2>Resources & version notes</h2>
+<table>
+<tr><th>Resource</th><th>Link</th></tr>
+<tr><td>Official docs</td><td><a href="https://adk.dev/" target="_blank">adk.dev</a> (also google.github.io/adk-docs)</td></tr>
+<tr><td>What's new in 2.0 / breaking changes</td><td><a href="https://adk.dev/2.0/" target="_blank">adk.dev/2.0</a></td></tr>
+<tr><td>Graph workflows · routes · data · retry · human input</td><td><a href="https://adk.dev/graphs/" target="_blank">adk.dev/graphs</a></td></tr>
+<tr><td>Dynamic workflows</td><td><a href="https://adk.dev/graphs/dynamic/" target="_blank">adk.dev/graphs/dynamic</a></td></tr>
+<tr><td>Collaborative agents (modes)</td><td><a href="https://adk.dev/workflows/collaboration/" target="_blank">adk.dev/workflows/collaboration</a></td></tr>
+<tr><td>Evaluation</td><td><a href="https://adk.dev/evaluate/" target="_blank">adk.dev/evaluate</a></td></tr>
+<tr><td>Traces & Cloud Trace</td><td><a href="https://adk.dev/observability/traces/" target="_blank">adk.dev/observability/traces</a></td></tr>
+<tr><td>Memory</td><td><a href="https://adk.dev/sessions/memory/" target="_blank">adk.dev/sessions/memory</a></td></tr>
+<tr><td>Source & samples</td><td><a href="https://github.com/google/adk-python" target="_blank">github.com/google/adk-python</a> (<code>contributing/samples/workflows</code>, <code>multi_agent</code>) · <a href="https://github.com/google/adk-samples" target="_blank">adk-samples</a></td></tr>
+<tr><td>PyPI</td><td><a href="https://pypi.org/project/google-adk/" target="_blank">pypi.org/project/google-adk</a></td></tr>
+<tr><td>Codelab: graph workflows</td><td><a href="https://codelabs.developers.google.com/devsite/codelabs/build-agents-with-adk-graph-workflows" target="_blank">Building AI Agents with ADK: Orchestrating Graph Workflows</a></td></tr>
+<tr><td>Blog: Why we built ADK 2.0</td><td><a href="https://developers.googleblog.com/why-we-built-adk-20/" target="_blank">developers.googleblog.com</a></td></tr>
+</table>
+<h3>Timeline</h3>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>2026-05-19</td><td>ADK Python 2.0.0 GA (workflow runtime, Task API)</td></tr>
+<tr><td>2026-06-30</td><td>ADK Go 2.0 GA</td></tr>
+<tr><td>2026-08-13</td><td>2.7.0: pyarrow moved to the <code>bigquery-analytics</code> extra</td></tr>
+<tr><td>2026-08-21</td><td>ADK TypeScript 2.0 GA</td></tr>
+<tr><td>2.9.0</td><td>Graphs authored and loaded from declarative YAML</td></tr>
+<tr><td>2026-10-22</td><td>2.13.0: telemetry defaults to OTel GenAI semconv v2</td></tr>
+</table>
+<div class="callout warn"><b>Accuracy note</b>This guide was compiled in November 2026 from the official ADK 2.x docs, PyPI and changelog summaries. ADK ships about every two weeks, so a few signatures, especially in the older 1.x-era APIs carried into 2.x (planners, some tool import paths, plugin names), may differ in your installed version. Confirm with <code>pip show google-adk</code>, <code>help(...)</code> and the docs above.</div>
+<h3>Reuse this template for other AI subjects</h3>
+<p>The structure works for any framework: Overview → Core objects &amp; parameters → Orchestration → Tools/integrations → Data/memory → Retrieval → Guardrails → Observability → Evaluation → Deployment → Cheat sheet → Troubleshooting → Quiz.</p>
+</section>
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+var sections = Array.prototype.slice.call(document.querySelectorAll("section.tab"));
+var nav = document.getElementById("sideNav");
+var done = store.get("adk2guide-done", {});
+
+/* ---------- Theme ---------- */
+var theme = store.get("adk2guide-theme", null);
+if (!theme) theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+document.documentElement.setAttribute("data-theme", theme);
+document.getElementById("themeBtn").onclick = function(){
+  theme = theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", theme); store.set("adk2guide-theme", theme);
+};
+document.getElementById("menuBtn").onclick = function(){ nav.classList.toggle("open"); };
+
+/* ---------- Nav ---------- */
+var lastGroup = null;
+sections.forEach(function(s){
+  var g = s.getAttribute("data-group");
+  if (g !== lastGroup){ var d = document.createElement("div"); d.className = "grp"; d.textContent = g; nav.appendChild(d); lastGroup = g; }
+  var b = document.createElement("button"); b.setAttribute("data-target", s.id);
+  b.innerHTML = '<span>' + s.getAttribute("data-title") + '</span><span class="done"></span>';
+  b.onclick = function(){ show(s.id); nav.classList.remove("open"); };
+  nav.appendChild(b);
+  // mark-done footer
+  var m = document.createElement("div"); m.className = "mark-done";
+  m.innerHTML = '<input type="checkbox" id="done-' + s.id + '"><label for="done-' + s.id + '">I\'ve finished this topic</label>' +
+    '<span style="flex:1"></span><button class="btn ghost" data-next>Next topic →</button>';
+  s.appendChild(m);
+  var cb = m.querySelector("input"); cb.checked = !!done[s.id];
+  cb.onchange = function(){ done[s.id] = cb.checked; store.set("adk2guide-done", done); refreshProgress(); };
+  m.querySelector("[data-next]").onclick = function(){
+    var i = sections.indexOf(s); if (i < sections.length - 1) show(sections[i+1].id);
+  };
+});
+function refreshProgress(){
+  var n = 0;
+  sections.forEach(function(s){
+    var b = nav.querySelector('[data-target="' + s.id + '"] .done');
+    if (done[s.id]){ n++; b.textContent = "✓"; } else b.textContent = "";
+  });
+  document.getElementById("progTxt").textContent = n + " / " + sections.length + " done";
+  document.getElementById("progBar").style.width = (100 * n / sections.length) + "%";
+}
+function show(id){
+  sections.forEach(function(s){ s.classList.toggle("active", s.id === id); });
+  Array.prototype.forEach.call(nav.querySelectorAll("button[data-target]"), function(b){ b.classList.toggle("active", b.getAttribute("data-target") === id); });
+  try { history.replaceState(null, "", "#" + id); } catch(e){}
+  window.scrollTo(0, 0);
+}
+window.showTab = show;
+
+/* ---------- Sub-tabs ---------- */
+Array.prototype.forEach.call(document.querySelectorAll(".subtabs"), function(bar){
+  var btns = bar.querySelectorAll("button");
+  Array.prototype.forEach.call(btns, function(b){
+    b.onclick = function(){
+      Array.prototype.forEach.call(btns, function(x){
+        x.classList.toggle("active", x === b);
+        var p = document.getElementById(x.getAttribute("data-sub")); if (p) p.classList.toggle("active", x === b);
+      });
+    };
+  });
+});
+
+/* ---------- Syntax highlight + copy ---------- */
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+var RX = {
+  python: /(?<com>#[^\n]*)|(?<str>[rfb]?"""[\s\S]*?"""|[rfb]?'''[\s\S]*?'''|[rfb]?"(?:\\.|[^"\\\n])*"|[rfb]?'(?:\\.|[^'\\\n])*')|(?<dec>^\s*@[\w.]+)|(?<kw>\b(?:def|class|return|import|from|as|async|await|for|in|if|elif|else|while|with|try|except|raise|yield|None|True|False|and|or|not|lambda|pass|break|continue|is|global)\b)|(?<num>\b\d[\d_]*(?:\.\d+)?\b)|(?<fn>\b[A-Za-z_]\w*(?=\())/gm,
+  bash: /(?<com>(?:^|(?<=\s))#[^\n]*)|(?<str>"(?:\\.|[^"\\])*"|'[^'\n]*')|(?<fn>^\s*(?:adk|pip|python|docker|gcloud|export|source|curl|cd|go|npm|uvicorn|pytest|env)\b)|(?<kw>\s--?[\w-]+)/gm,
+  json: /(?<com>\/\/[^\n]*)|(?<str>"(?:\\.|[^"\\])*")|(?<num>-?\b\d+(?:\.\d+)?\b)|(?<kw>\b(?:true|false|null)\b)/g,
+  sql: /(?<com>--[^\n]*)|(?<str>'[^'\n]*'|`[^`\n]*`)|(?<num>\b\d+\b)|(?<kw>\b(?:SELECT|FROM|WHERE|GROUP|BY|ORDER|DESC|ASC|AS|AND|OR|COUNTIF|COUNT|INTERVAL|DAY|JSON_VALUE|TIMESTAMP_SUB|CURRENT_TIMESTAMP)\b)/g
+};
+function highlight(text, lang){
+  var re = RX[lang]; if (!re) return esc(text);
+  re.lastIndex = 0; var out = "", last = 0, m;
+  while ((m = re.exec(text)) !== null){
+    if (m[0].length === 0){ re.lastIndex++; continue; }
+    out += esc(text.slice(last, m.index));
+    var cls = "";
+    for (var k in m.groups){ if (m.groups[k] !== undefined){ cls = k; break; } }
+    out += '<span class="tk-' + cls + '">' + esc(m[0]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+function decorate(box){
+  var code = box.querySelector("code"); var lang = box.getAttribute("data-lang") || "text";
+  code.innerHTML = highlight(code.textContent, lang);
+  if (!box.querySelector(".label")){
+    var l = document.createElement("span"); l.className = "label"; l.textContent = lang; box.appendChild(l);
+    var c = document.createElement("button"); c.className = "copy"; c.textContent = "Copy"; box.appendChild(c);
+    c.onclick = function(){
+      var t = box.querySelector("code").textContent;
+      var ok = function(){ c.textContent = "Copied ✓"; setTimeout(function(){ c.textContent = "Copy"; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function(){ fallback(t); ok(); });
+      else { fallback(t); ok(); }
+    };
+  }
+}
+function fallback(t){ var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); }
+Array.prototype.forEach.call(document.querySelectorAll(".codebox"), decorate);
+window.setCode = function(id, text){ var el = document.getElementById(id); el.textContent = text; decorate(el.closest(".codebox")); };
+
+/* ---------- Search ---------- */
+var search = document.getElementById("search"), mainEl = document.getElementById("main"), timer = null;
+function clearMarks(){
+  Array.prototype.forEach.call(document.querySelectorAll("main mark"), function(m){
+    var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+  });
+}
+function markIn(root, q){
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+  while ((n = walker.nextNode())) { if (n.nodeValue.toLowerCase().indexOf(q) !== -1 && !n.parentNode.closest("button,select,textarea,script,style")) nodes.push(n); }
+  nodes.forEach(function(node){
+    var v = node.nodeValue, lv = v.toLowerCase(), frag = document.createDocumentFragment(), i = 0, j;
+    while ((j = lv.indexOf(q, i)) !== -1){
+      frag.appendChild(document.createTextNode(v.slice(i, j)));
+      var mk = document.createElement("mark"); mk.textContent = v.slice(j, j + q.length); frag.appendChild(mk);
+      i = j + q.length;
+    }
+    frag.appendChild(document.createTextNode(v.slice(i)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+function doSearch(){
+  clearMarks();
+  var q = search.value.trim().toLowerCase();
+  var buttons = nav.querySelectorAll("button[data-target]");
+  if (!q){
+    mainEl.classList.remove("searching");
+    Array.prototype.forEach.call(buttons, function(b){ b.classList.remove("hidden"); });
+    return;
+  }
+  mainEl.classList.add("searching");
+  var first = null, activeMatches = false;
+  sections.forEach(function(s){
+    var hit = s.textContent.toLowerCase().indexOf(q) !== -1;
+    nav.querySelector('[data-target="' + s.id + '"]').classList.toggle("hidden", !hit);
+    if (hit){ if (!first) first = s.id; if (s.classList.contains("active")) activeMatches = true; if (q.length > 1) markIn(s, q); }
+  });
+  if (!activeMatches && first) show(first);
+  var mk = document.querySelector("section.tab.active mark"); if (mk) mk.scrollIntoView({block: "center"});
+}
+search.addEventListener("input", function(){ clearTimeout(timer); timer = setTimeout(doSearch, 250); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA"){ e.preventDefault(); search.focus(); }
+  if (e.key === "Escape" && document.activeElement === search){ search.value = ""; doSearch(); }
+});
+var st = document.createElement("style");
+st.textContent = "main.searching .subpanel{display:block;border-top:1px dashed var(--border);margin-top:10px;padding-top:6px}";
+document.head.appendChild(st);
+
+/* ---------- Init ---------- */
+refreshProgress();
+var h = (location.hash || "").replace("#", "");
+show(document.getElementById(h) && document.getElementById(h).classList.contains("tab") ? h : sections[0].id);
+})();
+
+/* ================= Interactive tools ================= */
+function $(id){ return document.getElementById(id); }
+
+function decide(){
+  var d1 = $("d1").value, d2 = $("d2").value, d3 = $("d3").value, d4 = $("d4").value, r = [];
+  if (d1 === "yes" && d2 === "no"){
+    r.push("<b>✅ Graph workflow</b>: <code>Workflow(edges=[(\"START\", a, b, c)])</code>. The steps are fixed, so let code own the path and use LLM agents only inside nodes.");
+  } else if (d2 === "yes"){
+    r.push("<b>✅ Dynamic workflow</b>: <code>@node(rerun_on_resume=True)</code> + <code>ctx.run_node()</code>. Data-dependent loops and per-item parallelism (<code>asyncio.gather</code>) are easiest in code, and you get automatic checkpointing.");
+  } else if (d1 === "partly"){
+    r.push("<b>✅ Graph with a router</b>: an LLM classifier node → a Python <code>router()</code> returning <code>Event(route=...)</code> → specialist nodes. Fuzzy decisions go to the LLM, control flow stays in code.");
+  } else {
+    r.push("<b>✅ Coordinator agent + sub-agents</b>: let the LLM plan. Give specialists precise <code>description</code>s; use <code>mode=\"single_turn\"</code> for function-like workers and <code>\"task\"</code> for workers that may need to ask the user.");
+  }
+  if (d4 === "yes") r.push("💬 Users chat back and forth: put a <code>chat</code>-mode agent at the front (directly after <code>START</code> in a graph), or use <code>task</code>-mode sub-agents for clarifying questions.");
+  if (d3 === "yes") r.push("🛡 Audit/compliance: keep regulated steps as <b>deterministic graph nodes</b>, add <code>RequestInput</code> approvals, <code>before_tool_callback</code> policies, and BigQuery analytics + Cloud Trace for the audit trail.");
+  r.push("📏 Whatever you choose: add <code>RetryConfig</code> on flaky nodes, and an evalset before shipping.");
+  $("dOut").innerHTML = r.join("<br><br>");
+}
+
+var PRESETS = {
+  router:   {t:0,    p:1.0,  m:128,  k:0,    why:"Routing and classification need the same answer every time. Pair with output_schema and include_contents='none'."},
+  rag:      {t:0.2,  p:0.9,  m:1536, k:512,  why:"Grounded answers: low randomness keeps the model close to retrieved passages, and a small thinking budget helps it combine sources."},
+  finance:  {t:0.1,  p:1.0,  m:4096, k:2048, why:"Financial and credit analysis: near-deterministic, room for long structured output, and a real thinking budget for multi-step reasoning. Prefer a Pro model."},
+  creative: {t:1.0,  p:0.95, m:4096, k:0,    why:"Creative writing: higher temperature for variety. Thinking adds little here."},
+  code:     {t:0.2,  p:1.0,  m:8192, k:1024, why:"Code: mostly deterministic, long outputs, moderate thinking. Combine with BuiltInCodeExecutor to verify."}
+};
+function preset(n){ var p = PRESETS[n]; $("tR").value = p.t; $("pR").value = p.p; $("mR").value = p.m; $("kR").value = p.k; updateGen(p.why); }
+function updateGen(why){
+  var t = parseFloat($("tR").value), p = parseFloat($("pR").value), m = parseInt($("mR").value, 10), k = parseInt($("kR").value, 10);
+  $("tV").textContent = t; $("pV").textContent = p; $("mV").textContent = m; $("kV").textContent = k;
+  var e = [];
+  e.push(t <= 0.2 ? "🎯 <b>Temperature " + t + "</b>: near-deterministic. Best for tools, routing, extraction and finance." :
+         t <= 0.6 ? "⚖️ <b>Temperature " + t + "</b>: balanced. Good for Q&A and RAG answers." :
+         t <= 1.2 ? "🎨 <b>Temperature " + t + "</b>: creative and varied. Watch for factual drift." :
+                    "🌪 <b>Temperature " + t + "</b>: very random. Rarely useful for agents; tool calls may break.");
+  if (p < 1 && t > 0.6) e.push("ℹ️ You're tuning both temperature and top_p. Usually adjust only one.");
+  e.push(p >= 0.95 ? "top_p " + p + ": the full nucleus (default-like)." : "top_p " + p + ": restricts choices to the most likely tokens, so output is more focused.");
+  e.push("max_output_tokens " + m + ": " + (m < 300 ? "short labels or JSON only." : m < 2000 ? "normal answers." : "long reports or code. Make sure you really need it."));
+  e.push(k === 0 ? "thinking_budget 0: thinking off (cheapest and fastest, on models that allow it)." : k === -1 ? "thinking_budget -1: dynamic; the model decides how much to think." : "thinking_budget " + k + ": reserved reasoning tokens, so quality goes up along with cost and latency.");
+  if (why) e.unshift("<b>Why this preset:</b> " + why);
+  $("genExplain").innerHTML = e.join("<br>");
+  var code = "from google.genai import types\nfrom google.adk import Agent\nfrom google.adk.planners import BuiltInPlanner\n\n" +
+    "config = types.GenerateContentConfig(\n    temperature=" + t + ",\n" + (p < 1 ? "    top_p=" + p + ",\n" : "") + "    max_output_tokens=" + m + ",\n)\n\n" +
+    "agent = Agent(\n    name=\"my_agent\",\n    model=\"" + (k >= 1024 ? "gemini-2.5-pro" : "gemini-2.5-flash") + "\",\n    instruction=\"...\",\n    generate_content_config=config,\n" +
+    (k !== 0 ? "    planner=BuiltInPlanner(\n        thinking_config=types.ThinkingConfig(thinking_budget=" + k + ")\n    ),\n" : "") + ")";
+  setCode("genCode", code);
+}
+["tR","pR","mR","kR"].forEach(function(id){ $(id).addEventListener("input", function(){ updateGen(); }); });
+preset("rag");
+
+function fmtBytes(b){ var u = ["B","KB","MB","GB","TB"], i = 0; while (b >= 1024 && i < u.length - 1){ b /= 1024; i++; } return b.toFixed(b < 10 ? 2 : 1) + " " + u[i]; }
+function chunkCalc(){
+  var pages = +$("cPages").value, tpp = +$("cTpp").value, size = +$("cSize").value, ov = +$("cOv").value, dim = +$("cDim").value, k = +$("cK").value;
+  if (ov >= size){ $("cOut").innerHTML = "⚠️ Overlap must be smaller than the chunk size."; return; }
+  var tokens = pages * tpp, step = size - ov, chunks = Math.max(1, Math.ceil(Math.max(tokens - ov, 1) / step));
+  var bytes = chunks * dim * 4, ctx = k * size, dup = ((chunks * size) / tokens - 1) * 100;
+  var warn = [];
+  if (size > 2048) warn.push("⚠️ Chunk exceeds gemini-embedding-001's 2,048-token input, so it will be truncated.");
+  if (ov / size > 0.3) warn.push("⚠️ Overlap is above 30%, which adds a lot of redundant storage.");
+  if (ctx > 8000) warn.push("⚠️ " + ctx + " retrieved tokens per query is expensive. Consider re-ranking down to fewer chunks.");
+  $("cOut").innerHTML = "📄 Corpus ≈ <b>" + tokens.toLocaleString() + "</b> tokens → <b>" + chunks.toLocaleString() + "</b> chunks (" + dup.toFixed(0) + "% duplication from overlap)<br>" +
+    "🧮 Embedding calls at ingestion ≈ <b>" + chunks.toLocaleString() + "</b><br>" +
+    "💾 Raw vector storage (float32, " + dim + "d) ≈ <b>" + fmtBytes(bytes) + "</b> (plus index overhead, often 1.2–2×)<br>" +
+    "🔎 Context added per query ≈ <b>" + ctx.toLocaleString() + "</b> tokens (top_k " + k + " × " + size + ")" + (warn.length ? "<br>" + warn.join("<br>") : "");
+}
+chunkCalc();
+
+var STOP = {"the":1,"a":1,"an":1,"are":1,"is":1,"to":1,"of":1,"on":1,"in":1,"and":1,"why":1,"due":1,"among":1,"for":1};
+function toks(s){ return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){ return w && !STOP[w]; })
+  .map(function(w){ return w.replace(/(ing|ed|es|s)$/,""); }); }
+function vec(ts){ var v = {}; ts.forEach(function(t){ v[t] = (v[t] || 0) + 1; }); return v; }
+function cos(a, b){ var dot = 0, na = 0, nb = 0, k; for (k in a){ na += a[k]*a[k]; if (b[k]) dot += a[k]*b[k]; } for (k in b) nb += b[k]*b[k]; return na && nb ? dot / Math.sqrt(na*nb) : 0; }
+function simDemo(){
+  var q = vec(toks($("eQ").value));
+  var docs = $("eD").value.split("\n").filter(function(x){ return x.trim(); });
+  var rows = docs.map(function(d){ return {d: d, s: cos(q, vec(toks(d)))}; }).sort(function(a, b){ return b.s - a.s; });
+  $("eOut").innerHTML = rows.map(function(r, i){
+    var pct = Math.round(r.s * 100);
+    return '<div style="margin:6px 0"><b>#' + (i+1) + '</b> cos=' + r.s.toFixed(3) + ' <div style="display:inline-block;vertical-align:middle;width:140px;height:8px;background:var(--border);border-radius:4px;margin:0 8px"><div style="width:' + pct + '%;height:100%;background:var(--accent);border-radius:4px"></div></div>' + r.d.replace(/</g,"&lt;") + '</div>';
+  }).join("") + '<div style="font-size:12px;color:var(--muted);margin-top:6px">Notice that “interest rate sensitivity drives deposit outflows” is relevant but scores low because it shares few words with the query. Real semantic embeddings fix this, which is why we use them.</div>';
+}
+simDemo();
+
+function storeCalc(){
+  var n = +$("sN").value, d = +$("sD").value, b = +$("sP").value, raw = n * d * b;
+  $("sOut").innerHTML = "Raw vectors: <b>" + fmtBytes(raw) + "</b> · with a typical HNSW index (~1.5×): <b>" + fmtBytes(raw * 1.5) + "</b><br>" +
+    "At 3072d float32 the same corpus would be " + fmtBytes(n * 3072 * 4) + ", so " + (3072 * 4 / (d * b)).toFixed(1) + "× more than your current choice.";
+}
+storeCalc();
+
+function evalPick(){
+  var sel = {}; Array.prototype.forEach.call(document.querySelectorAll(".evc"), function(c){ if (c.checked) sel[c.value] = 1; });
+  var c = {}, notes = [];
+  if (sel.multi && sel.ci){ notes.push("// NOTE: trajectory/ROUGE criteria can't be combined with user simulation. Keep them in a separate fixed-turn test file."); }
+  if (sel.ci && !sel.multi){ c.tool_trajectory_avg_score = 1.0; c.response_match_score = 0.8; }
+  if (sel.free && !sel.multi) c.final_response_match_v2 = {threshold: 0.8};
+  if (sel.rag) c.hallucinations_v1 = {threshold: 0.8};
+  if (sel.safety) c.safety_v1 = {threshold: 0.8};
+  if (sel.policy) c.rubric_based_tool_use_quality_v1 = {threshold: 0.8, rubrics: [
+    {rubric_id: "check_before_act", rubric_content: {text_property: "The agent verifies the account balance before any transfer."}}]};
+  if (sel.multi){ c.multi_turn_task_success_v1 = {threshold: 0.8}; c.multi_turn_trajectory_quality_v1 = {threshold: 0.7}; }
+  if (!Object.keys(c).length){ c.tool_trajectory_avg_score = 1.0; c.response_match_score = 0.8; notes.push("// No boxes checked, so these are ADK's defaults."); }
+  notes.push("// Remove the comment lines before saving. Exact object shapes for LLM and rubric criteria can vary by version; check adk.dev/evaluate/criteria.");
+  setCode("evOut", notes.join("\n") + "\n" + JSON.stringify({criteria: c}, null, 2));
+}
+
+var QUIZ = [
+  {q:"In ADK 2.x, what is the main architectural change from 1.x?", o:["Agents now only support Gemini 3","A graph-based Workflow Runtime where agents, tools and functions are nodes","Removal of tools in favour of MCP","Sessions are no longer stored"], a:1, e:"2.0 replaced the hierarchical executor with a graph-based Workflow Runtime."},
+  {q:"A sub-agent must be able to ask the user a clarifying question and then return control automatically. Which mode?", o:["chat","task","single_turn","none: use a callback"], a:1, e:"task mode allows clarification only and returns automatically via finish_task."},
+  {q:"Which sub-agent mode supports parallel execution?", o:["chat","task","single_turn","All of them"], a:2, e:"Only single_turn agents can run in parallel; each gets an isolated session branch."},
+  {q:"How does a router function choose a branch in a graph workflow?", o:["return 'BRANCH_NAME'","return Event(route='BRANCH_NAME')","ctx.goto('BRANCH_NAME')","raise RouteException"], a:1, e:"The router emits route keys with Event(route=...). Edges map keys to nodes with a dict."},
+  {q:"Your graph has three parallel branches that each end the workflow, and you get a ValueError. Why?", o:["Parallel branches aren't supported","Only one terminal node may produce output, so merge them with a JoinNode","You need LoopAgent","START must appear three times"], a:1, e:"A workflow may have at most one output-producing terminal node. Fan in with JoinNode."},
+  {q:"An instruction contains {customer_name}, but the value only exists in node_input. What happens?", o:["It's filled from node_input","Placeholders read session state, so write the value to state first (output_key or Event(state=...))","ADK infers it from the conversation","It's ignored silently every time"], a:1, e:"{key} reads session state, not node_input."},
+  {q:"Why is wrapping tool code in a broad 'except Exception' a problem in 2.x?", o:["It's slower","It hides failures, so automatic retries (RetryConfig) never trigger","It breaks the Dev UI","It's required"], a:1, e:"ADK catches exceptions for retries, telemetry and HITL. Swallowing them disables that."},
+  {q:"Which embedding task_type should you use for user search queries?", o:["RETRIEVAL_DOCUMENT","CLUSTERING","RETRIEVAL_QUERY","CLASSIFICATION"], a:2, e:"Chunks use RETRIEVAL_DOCUMENT; queries use RETRIEVAL_QUERY. Use the same model and dims for both."},
+  {q:"You truncate gemini-embedding-001 to 768 dims. What else should you do?", o:["Nothing","Normalise the vectors so cosine works properly","Switch to L1 distance","Use float64"], a:1, e:"Truncated vectors should be re-normalised."},
+  {q:"Which evaluation criterion checks whether a RAG answer is grounded in its context?", o:["response_match_score","tool_trajectory_avg_score","hallucinations_v1","token_usage_v1"], a:2, e:"hallucinations_v1 is the LLM-judged groundedness metric."},
+  {q:"Which criteria can't be used with user simulation?", o:["safety_v1","multi_turn_task_success_v1","tool_trajectory_avg_score and response_match_score","rubric metrics"], a:2, e:"They need fixed expected tool calls and responses; simulated conversations vary."},
+  {q:"Which flag sends traces from the local Dev UI to Google Cloud Trace?", o:["--trace","--otel_to_cloud","--cloud_logs","--enable_tracing"], a:1, e:"adk web --otel_to_cloud. For deployments, use --trace_to_cloud on adk deploy."},
+  {q:"A before_tool_callback returns a dict. What happens?", o:["The dict is logged and the tool runs","The tool is skipped and the dict is used as its result","An error is raised","The agent restarts"], a:1, e:"Returning a value from a before_* callback short-circuits that step."},
+  {q:"Which state prefix is visible across all sessions of the same user?", o:["temp:","app:","user:","session:"], a:2, e:"user: is user-scoped across sessions; app: is global; temp: lasts one invocation."},
+  {q:"A node pauses for human approval with RequestInput inside a dynamic workflow. What must the parent orchestrator node have?", o:["parallel_worker=True","rerun_on_resume=True","timeout=0","mode='chat'"], a:1, e:"The orchestrator must re-run on resume so it can continue after the human replies."}
+];
+var score = {right: 0, answered: 0};
+function buildQuiz(){
+  score = {right: 0, answered: 0}; $("quizScore").textContent = "Score: 0 / " + QUIZ.length;
+  var box = $("quizBox"); box.innerHTML = "";
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "quiz-q";
+    d.innerHTML = "<b>Q" + (qi + 1) + ".</b> " + item.q;
+    item.o.forEach(function(opt, oi){
+      var b = document.createElement("button"); b.className = "opt"; b.textContent = opt;
+      b.onclick = function(){
+        if (d.getAttribute("data-done")) return; d.setAttribute("data-done", "1"); score.answered++;
+        if (oi === item.a){ b.classList.add("right"); score.right++; } else { b.classList.add("wrong"); d.querySelectorAll(".opt")[item.a].classList.add("right"); }
+        d.querySelector(".exp").style.display = "block";
+        $("quizScore").innerHTML = "Score: <b>" + score.right + "</b> / " + QUIZ.length + (score.answered === QUIZ.length ? (score.right >= 12 ? " 🏆 Excellent!" : score.right >= 9 ? " 👍 Good, so review the misses." : " 📚 Revisit the tabs and retry.") : "");
+      };
+      d.appendChild(b);
+    });
+    var ex = document.createElement("div"); ex.className = "exp"; ex.textContent = "💡 " + item.e; d.appendChild(ex);
+    box.appendChild(d);
+  });
+}
+buildQuiz();
+</script>
+</body>
+</html>
